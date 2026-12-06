@@ -1,0 +1,254 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>IndexLab — aplikacja do matury rozszerzonej i kursy olimpijskie</title>
+<meta name="description" content="Fiszki z powtórkami, zadania sprawdzone ręcznie, podcast z pytaniami i ocena AI według klucza. Biologia, chemia, historia, WOS i geografia. Do tego kursy olimpijskie i darmowy e-book o 20 olimpiadach, które otwierają drzwi na studia.">
+<!-- Przed premierą strona nie trafia do Google. Przy starcie usuń tę linię (instrukcja: strona/README.md). -->
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#f2f2f1" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0c0c0d" media="(prefers-color-scheme: dark)">
+<link rel="canonical" href="https://indexlab.pl/">
+<link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<link rel="preload" href="fonty/inter-tight-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonty/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pl_PL">
+<meta property="og:title" content="IndexLab — uczysz się raz, pamiętasz na maturze">
+<meta property="og:description" content="Aplikacja do matury rozszerzonej, kursy olimpijskie i darmowy e-book „20 najlepszych olimpiad w Polsce”.">
+<meta property="og:url" content="https://indexlab.pl/">
+<meta property="og:image" content="https://indexlab.pl/img/ebook-okladka-jasna.webp">
+<link rel="stylesheet" href="styl.css">
+<!-- Tryb prywatny (przed premierą): bez klucza widać tylko ekran „Wkrótce”. Ten sam klucz co w aplikacji:
+     otwórz raz https://indexlab.pl/?klucz=TWÓJ_KLUCZ (przeglądarka zapamięta dostęp). Aby opublikować: PRYWATNA = false. -->
+<script>
+(()=>{const PRYWATNA=true,SHA='980fb41d7bfee5062b0862055bffccf56fc39d360a05fdb17c7d2782cfd0ed1c';
+if(!PRYWATNA)return;const d=document.documentElement;d.classList.add('zamk');
+const m=location.search.match(/[?&]klucz=([^&#]+)/);
+if(m){try{localStorage.setItem('ixl-klucz',decodeURIComponent(m[1]))}catch(e){}history.replaceState(null,'',location.pathname+location.hash)}
+let k='';try{k=localStorage.getItem('ixl-klucz')||''}catch(e){}
+if(!k||!crypto.subtle)return;
+crypto.subtle.digest('SHA-256',new TextEncoder().encode(k)).then(b=>{const h=[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('');if(h===SHA)d.classList.remove('zamk')});})();
+</script>
+<style>.wkrotce{display:none}html.zamk body>*:not(.wkrotce){display:none!important}html.zamk .wkrotce{display:grid;min-height:100svh;place-items:center;text-align:center;background:#f2f2f1;color:#0c0c0c;padding:24px}</style>
+
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"IndexLab","url":"https://indexlab.pl/","logo":"https://indexlab.pl/img/favicon.svg","email":"kontakt.indexlab@gmail.com"}</script>
+</head>
+<body>
+<div class="wkrotce"><div><svg viewBox="0 0 100 100" width="56" height="56" aria-hidden="true"><path d="M50 2Q55 45 98 50Q55 55 50 98Q45 55 2 50Q45 45 50 2Z" fill="currentColor"/></svg><p style="font:800 44px/1 'Inter Tight',sans-serif;letter-spacing:-.04em;margin-top:20px">IndexLab</p><p style="color:#5d5f5c;margin-top:12px">Strona jest w przygotowaniu. Wkrótce wracamy.</p></div></div>
+
+<header class="nav" id="nav"><div class="in">
+  <a class="logo" href="#" aria-label="IndexLab, strona główna"><svg class="znak" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="14.14 14.14 171.72 171.72"><circle cx="100" cy="100" r="76" fill="none" stroke="currentColor" stroke-width="7"/><path d="M92.509765625 145.5325H107.490234375V91.9075H92.509765625Z" fill="currentColor"/><path d="M100.00,54.47 Q101.87,68.20 115.60,70.07 Q101.87,71.94 100.00,85.67 Q98.13,71.94 84.40,70.07 Q98.13,68.20 100.00,54.47Z" fill="currentColor"/></svg><svg class="nazwa" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="3.73 18.89 378.32 95.83"><path d="M15.078125 110.0H29.482421875V58.4375H15.078125ZM51.04296875 81.337890625C51.04296875 73.330078125 55.193359375 69.765625 61.150390625 69.765625C67.15625 69.765625 70.623046875 73.427734375 70.623046875 80.361328125V110.0H84.978515625V77.724609375C84.978515625 64.6875 77.8984375 57.36328125 66.912109375 57.36328125C59.490234375 57.36328125 54.265625 60.68359375 50.798828125 66.54296875V58.4375H36.638671875V110.0H51.04296875ZM112.251953125 111.07421875C119.0390625 111.07421875 124.556640625 108.095703125 127.53515625 102.08984375H127.583984375V110.0H141.744140625V37.24609375H127.388671875V65.56640625H127.33984375C124.01953125 60.0 118.84375 57.36328125 112.154296875 57.36328125C98.970703125 57.36328125 89.9375 68.349609375 89.9375 84.169921875C89.9375 100.33203125 98.775390625 111.07421875 112.251953125 111.07421875ZM115.962890625 99.35546875C108.98046875 99.35546875 104.439453125 93.837890625 104.439453125 84.169921875C104.439453125 74.501953125 108.98046875 68.984375 115.962890625 68.984375C123.23828125 68.984375 128.072265625 74.990234375 128.072265625 84.169921875C128.072265625 93.3984375 123.23828125 99.35546875 115.962890625 99.35546875ZM172.484375 111.171875C184.984375 111.171875 194.9453125 104.04296875 196.849609375 93.7890625H183.71484375C182.396484375 97.79296875 178.5390625 100.380859375 172.923828125 100.380859375C165.35546875 100.380859375 160.9609375 95.44921875 160.716796875 87.83203125H197.38671875V83.974609375C197.38671875 68.251953125 187.181640625 57.265625 171.99609375 57.265625C157.201171875 57.265625 146.703125 68.544921875 146.703125 84.267578125C146.703125 99.94140625 156.859375 111.171875 172.484375 111.171875ZM160.814453125 78.65234375C161.595703125 72.20703125 165.84375 68.203125 172.2890625 68.203125C178.783203125 68.203125 183.080078125 72.20703125 183.8125 78.65234375ZM197.609375 110.0H213.33203125L218.60546875 102.08984375C220.509765625 98.96484375 222.21875 96.1328125 223.9765625 93.251953125C225.63671875 96.1328125 227.345703125 98.96484375 229.201171875 102.08984375L234.376953125 110.0H250.1484375L231.935546875 83.388671875L249.318359375 58.4375H233.83984375L229.201171875 65.6640625C227.345703125 68.642578125 225.734375 71.42578125 224.123046875 74.208984375C222.51171875 71.42578125 220.900390625 68.642578125 219.142578125 65.6640625L214.6015625 58.4375H198.87890625L216.06640625 83.73046875ZM267.216796875 37.24609375H252.8125V110.0H267.216796875ZM290.14453125 110.87890625C298.0546875 110.87890625 302.498046875 107.75390625 305.232421875 102.724609375H305.427734375V110.0H319.490234375V75.0390625C319.490234375 64.00390625 311.384765625 57.36328125 297.2734375 57.36328125C283.11328125 57.36328125 274.71484375 64.1015625 274.080078125 74.74609375H287.60546875C287.947265625 70.791015625 291.462890625 68.056640625 296.833984375 68.056640625C302.107421875 68.056640625 305.28125 70.693359375 305.28125 74.501953125V74.84375C305.28125 78.1640625 301.9609375 78.603515625 292.537109375 79.53125C281.794921875 80.5078125 272.419921875 83.828125 272.419921875 95.44921875C272.419921875 105.751953125 279.841796875 110.87890625 290.14453125 110.87890625ZM294.1484375 100.869140625C289.314453125 100.869140625 286.189453125 98.720703125 286.189453125 95.05859375C286.189453125 90.95703125 290.095703125 89.052734375 295.02734375 88.3203125C299.666015625 87.587890625 303.71875 86.904296875 305.37890625 85.9765625V91.15234375C305.37890625 96.71875 301.08203125 100.869140625 294.1484375 100.869140625ZM356.1875 111.07421875C369.6640625 111.07421875 378.501953125 100.33203125 378.501953125 84.169921875C378.501953125 68.349609375 369.46875 57.36328125 356.28515625 57.36328125C349.595703125 57.36328125 344.419921875 60.0 341.099609375 65.56640625H341.05078125V37.24609375H326.646484375V110.0H340.85546875V102.08984375H340.904296875C343.8828125 108.095703125 349.400390625 111.07421875 356.1875 111.07421875ZM352.4765625 99.35546875C345.201171875 99.35546875 340.3671875 93.3984375 340.3671875 84.169921875C340.3671875 74.990234375 345.201171875 68.984375 352.4765625 68.984375C359.458984375 68.984375 364.0 74.501953125 364.0 84.169921875C364.0 93.837890625 359.458984375 99.35546875 352.4765625 99.35546875Z" fill="currentColor"/><path d="M22.28,22.44 Q24.08,35.64 37.28,37.44 Q24.08,39.24 22.28,52.44 Q20.48,39.24 7.28,37.44 Q20.48,35.64 22.28,22.44Z" fill="currentColor"/></svg></a>
+  <nav class="links" aria-label="Główna"><a href="#aplikacja">Aplikacja</a><a href="#przedmioty">Przedmioty</a><a href="#cennik">Cennik</a><a href="#kursy">Kursy olimpijskie</a><a href="#ebook">Darmowy e-book</a><a href="#faq">FAQ</a><!-- KALKULATOR: start --><a href="kalkulator/">Kalkulator</a><!-- KALKULATOR: koniec --></nav>
+  <div class="acts"><a class="btn" href="https://app.indexlab.pl/">Zaloguj się</a><a class="btn pri" href="https://app.indexlab.pl/">Zacznij za darmo</a></div>
+  <button class="menu" id="menu" aria-label="Otwórz menu" aria-expanded="false" aria-controls="mob"><span></span></button>
+</div></header>
+
+<div class="mob" id="mob" role="dialog" aria-modal="true" aria-label="Menu">
+  <div class="top"><a class="logo" href="#"><svg class="znak" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="14.14 14.14 171.72 171.72"><circle cx="100" cy="100" r="76" fill="none" stroke="currentColor" stroke-width="7"/><path d="M92.509765625 145.5325H107.490234375V91.9075H92.509765625Z" fill="currentColor"/><path d="M100.00,54.47 Q101.87,68.20 115.60,70.07 Q101.87,71.94 100.00,85.67 Q98.13,71.94 84.40,70.07 Q98.13,68.20 100.00,54.47Z" fill="currentColor"/></svg><svg class="nazwa" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="3.73 18.89 378.32 95.83"><path d="M15.078125 110.0H29.482421875V58.4375H15.078125ZM51.04296875 81.337890625C51.04296875 73.330078125 55.193359375 69.765625 61.150390625 69.765625C67.15625 69.765625 70.623046875 73.427734375 70.623046875 80.361328125V110.0H84.978515625V77.724609375C84.978515625 64.6875 77.8984375 57.36328125 66.912109375 57.36328125C59.490234375 57.36328125 54.265625 60.68359375 50.798828125 66.54296875V58.4375H36.638671875V110.0H51.04296875ZM112.251953125 111.07421875C119.0390625 111.07421875 124.556640625 108.095703125 127.53515625 102.08984375H127.583984375V110.0H141.744140625V37.24609375H127.388671875V65.56640625H127.33984375C124.01953125 60.0 118.84375 57.36328125 112.154296875 57.36328125C98.970703125 57.36328125 89.9375 68.349609375 89.9375 84.169921875C89.9375 100.33203125 98.775390625 111.07421875 112.251953125 111.07421875ZM115.962890625 99.35546875C108.98046875 99.35546875 104.439453125 93.837890625 104.439453125 84.169921875C104.439453125 74.501953125 108.98046875 68.984375 115.962890625 68.984375C123.23828125 68.984375 128.072265625 74.990234375 128.072265625 84.169921875C128.072265625 93.3984375 123.23828125 99.35546875 115.962890625 99.35546875ZM172.484375 111.171875C184.984375 111.171875 194.9453125 104.04296875 196.849609375 93.7890625H183.71484375C182.396484375 97.79296875 178.5390625 100.380859375 172.923828125 100.380859375C165.35546875 100.380859375 160.9609375 95.44921875 160.716796875 87.83203125H197.38671875V83.974609375C197.38671875 68.251953125 187.181640625 57.265625 171.99609375 57.265625C157.201171875 57.265625 146.703125 68.544921875 146.703125 84.267578125C146.703125 99.94140625 156.859375 111.171875 172.484375 111.171875ZM160.814453125 78.65234375C161.595703125 72.20703125 165.84375 68.203125 172.2890625 68.203125C178.783203125 68.203125 183.080078125 72.20703125 183.8125 78.65234375ZM197.609375 110.0H213.33203125L218.60546875 102.08984375C220.509765625 98.96484375 222.21875 96.1328125 223.9765625 93.251953125C225.63671875 96.1328125 227.345703125 98.96484375 229.201171875 102.08984375L234.376953125 110.0H250.1484375L231.935546875 83.388671875L249.318359375 58.4375H233.83984375L229.201171875 65.6640625C227.345703125 68.642578125 225.734375 71.42578125 224.123046875 74.208984375C222.51171875 71.42578125 220.900390625 68.642578125 219.142578125 65.6640625L214.6015625 58.4375H198.87890625L216.06640625 83.73046875ZM267.216796875 37.24609375H252.8125V110.0H267.216796875ZM290.14453125 110.87890625C298.0546875 110.87890625 302.498046875 107.75390625 305.232421875 102.724609375H305.427734375V110.0H319.490234375V75.0390625C319.490234375 64.00390625 311.384765625 57.36328125 297.2734375 57.36328125C283.11328125 57.36328125 274.71484375 64.1015625 274.080078125 74.74609375H287.60546875C287.947265625 70.791015625 291.462890625 68.056640625 296.833984375 68.056640625C302.107421875 68.056640625 305.28125 70.693359375 305.28125 74.501953125V74.84375C305.28125 78.1640625 301.9609375 78.603515625 292.537109375 79.53125C281.794921875 80.5078125 272.419921875 83.828125 272.419921875 95.44921875C272.419921875 105.751953125 279.841796875 110.87890625 290.14453125 110.87890625ZM294.1484375 100.869140625C289.314453125 100.869140625 286.189453125 98.720703125 286.189453125 95.05859375C286.189453125 90.95703125 290.095703125 89.052734375 295.02734375 88.3203125C299.666015625 87.587890625 303.71875 86.904296875 305.37890625 85.9765625V91.15234375C305.37890625 96.71875 301.08203125 100.869140625 294.1484375 100.869140625ZM356.1875 111.07421875C369.6640625 111.07421875 378.501953125 100.33203125 378.501953125 84.169921875C378.501953125 68.349609375 369.46875 57.36328125 356.28515625 57.36328125C349.595703125 57.36328125 344.419921875 60.0 341.099609375 65.56640625H341.05078125V37.24609375H326.646484375V110.0H340.85546875V102.08984375H340.904296875C343.8828125 108.095703125 349.400390625 111.07421875 356.1875 111.07421875ZM352.4765625 99.35546875C345.201171875 99.35546875 340.3671875 93.3984375 340.3671875 84.169921875C340.3671875 74.990234375 345.201171875 68.984375 352.4765625 68.984375C359.458984375 68.984375 364.0 74.501953125 364.0 84.169921875C364.0 93.837890625 359.458984375 99.35546875 352.4765625 99.35546875Z" fill="currentColor"/><path d="M22.28,22.44 Q24.08,35.64 37.28,37.44 Q24.08,39.24 22.28,52.44 Q20.48,39.24 7.28,37.44 Q20.48,35.64 22.28,22.44Z" fill="currentColor"/></svg></a><button class="menu" id="zamknij" aria-label="Zamknij menu" style="display:grid">✕</button></div>
+  <a class="l" href="#aplikacja">Aplikacja</a><a class="l" href="#przedmioty">Przedmioty</a><a class="l" href="#cennik">Cennik</a><a class="l" href="#kursy">Kursy olimpijskie</a><a class="l" href="#ebook">Darmowy e-book</a><a class="l" href="#faq">FAQ</a><!-- KALKULATOR: start --><a class="l" href="kalkulator/">Kalkulator punktów</a><!-- KALKULATOR: koniec -->
+  <a class="btn pri" href="https://app.indexlab.pl/">Zacznij za darmo</a><a class="btn" href="https://app.indexlab.pl/">Zaloguj się</a>
+</div>
+
+<main>
+<section class="hero"><div class="in">
+  <div class="ht">
+    <div class="live"><b id="cd">153 dni</b>do matury 2027</div>
+    <h1>Uczysz się raz. Pamiętasz na maturze.</h1>
+    <p class="sub">Aplikacja do matury rozszerzonej, w której naprawdę zapamiętujesz: fiszki z powtórkami, zadania sprawdzone ręcznie, podcast z pytaniami i ocena AI według klucza.</p>
+  </div>
+  <div class="hp" aria-label="Pokaz aplikacji">
+    <svg class="duza" viewBox="0 0 100 100" aria-hidden="true"><path d="M50 2Q55 45 98 50Q55 55 50 98Q45 55 2 50Q45 45 50 2Z" fill="currentColor"/></svg>
+    <svg class="mala a" viewBox="0 0 100 100" aria-hidden="true"><path d="M50 2Q55 45 98 50Q55 55 50 98Q45 55 2 50Q45 45 50 2Z" fill="currentColor"/></svg><svg class="mala b" viewBox="0 0 100 100" aria-hidden="true"><path d="M50 2Q55 45 98 50Q55 55 50 98Q45 55 2 50Q45 45 50 2Z" fill="currentColor"/></svg>
+    <div class="phone">
+      <div class="scr">
+        <div class="notch"></div>
+        <div class="bar"><span>9:41</span><span>5G ▮▮▮</span></div>
+        <div class="ah"><div><small id="ps">Biologia · sesja dnia</small><h4>Dziś</h4></div>
+          <svg class="ring" viewBox="0 0 46 46" aria-hidden="true"><circle cx="23" cy="23" r="19" stroke="var(--line)"/><circle id="rg" cx="23" cy="23" r="19" stroke="var(--acc)" stroke-dasharray="119.4" stroke-dashoffset="119.4" stroke-linecap="round" transform="rotate(-90 23 23)" style="transition:stroke-dashoffset .5s"/><text x="23" y="27" text-anchor="middle" font-size="12" font-weight="700" fill="currentColor" id="rt">0/3</text></svg>
+        </div>
+        <div class="prog" id="pg"><span></span><span></span><span></span></div>
+        <div class="stage" id="stage"></div>
+      </div>
+    </div>
+  </div>
+  <div class="hc">
+    <div class="pick"><p>Wybierz przedmiot i wypróbuj fiszki na telefonie</p><div class="chips" id="pick"></div></div>
+    <div class="ctas"><a class="btn pri" href="https://app.indexlab.pl/">Załóż darmowe konto <span class="str">→</span></a><a class="btn" href="#cennik">Zobacz cennik</a></div>
+    <div class="trust"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Bez karty na start</span><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>BLIK i Przelewy24</span><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Działa offline</span></div>
+  </div>
+</div></section>
+
+<div class="marq" aria-hidden="true"><div class="tr" id="marq"></div></div>
+
+<section class="band" style="padding-block:clamp(56px,7vw,96px)"><div class="in nums" id="nums">
+  <div><b data-n="23738">23 738</b><span>fiszek z powtórkami w odpowiednim momencie</span></div>
+  <div><b data-n="5028">5028</b><span>zadań autorskich sprawdzonych ręcznie</span></div>
+  <div><b data-n="3709">3709</b><span>zadań z 87 arkuszy CKE z własnym omówieniem</span></div>
+  <div><b data-n="7202">7202</b><span>pytań ABCD z wyjaśnieniem</span></div>
+</div></section>
+
+<section class="band paper" id="aplikacja"><div class="in">
+  <div class="head"><h2>Wszystko, czego potrzebujesz do rozszerzenia</h2><p class="sub">Każdą z tych rzeczy możesz wypróbować tutaj. W aplikacji działają razem i układają się w plan na każdy dzień.</p></div>
+  <div class="bento">
+    <article class="tile t-quiz" id="quiz" aria-live="polite"></article>
+    <article class="tile t-pod">
+      <span class="k">Podcast z pytaniami</span>
+      <h3>Słuchasz w autobusie. Odpowiadasz na głos.</h3>
+      <p>Lektor zatrzymuje się i pyta. Dopiero gdy odpowiesz, mówi, jak było.</p>
+      <div class="pq" id="pq" hidden></div>
+      <div class="wave" id="wave" aria-hidden="true"></div>
+      <div class="pl"><button class="play" id="play" aria-label="Odtwórz fragment odcinka"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l13-7.5z"/></svg></button><div><b style="font-size:15px">Biologia, odc. 1</b><div class="tm" id="tm">Czasowniki w poleceniach · 0:56</div></div></div>
+      <audio id="audio" src="audio/podcast-probka.mp3" preload="none"></audio>
+    </article>
+    <article class="tile t-srs">
+      <span class="k">Powtórki w odpowiednim momencie</span>
+      <h3>Fiszka wraca, zanim ją zapomnisz</h3>
+      <div class="fig" id="srs"></div>
+    </article>
+    <article class="tile t-prog">
+      <span class="k">Prognoza wyniku</span>
+      <h3>Widzisz, ile punktów masz dziś</h3>
+      <div><span class="prc" id="prc">72%</span></div>
+      <div class="gauge" id="gauge" aria-hidden="true"></div>
+    </article>
+    <article class="tile t-off">
+      <span class="k">Na każdym urządzeniu</span>
+      <h3>Instalujesz na telefonie jak zwykłą aplikację</h3>
+      <div class="offl"><span>iPhone</span><span>Android</span><span>Komputer</span><span>Bez internetu</span><span>Postępy na koncie</span></div>
+    </article>
+    <article class="tile t-ai">
+      <div>
+        <span class="k">Ocena AI według klucza</span>
+        <h3 style="font-size:clamp(28px,3.2vw,44px);margin-top:12px">Piszesz odpowiedź. Dostajesz punkty i to, czego zabrakło.</h3>
+        <div class="pts-list">
+          <p><strong>Ten sam klucz co egzaminator</strong>Każde kryterium punktowe sprawdzane osobno, a nie „z głowy” modelu.</p>
+          <p><strong>Limit, który wystarcza</strong>Od 12 do 20 ocen AI tygodniowo w planie płatnym. 3 oceny na start za darmo.</p>
+        </div>
+      </div>
+      <div>
+        <p class="task">Wyjaśnij, dlaczego w temperaturze 70°C większość enzymów człowieka przestaje działać. <small>(0–2 pkt)</small></p>
+        <label for="odp" class="small" style="display:block;margin:0 0 8px">Twoja odpowiedź, możesz ją zmienić</label>
+        <textarea id="odp">W wysokiej temperaturze enzymy ulegają denaturacji i dlatego przestają działać.</textarea>
+        <div class="row"><button class="btn pri" id="ocen">Oceń moją odpowiedź</button><button class="btn" id="wzor">Wstaw pełną odpowiedź</button></div>
+        <div id="wynik" aria-live="polite"></div>
+        <p class="small">Pokaz na stronie działa na prostych regułach. W aplikacji ocenia model AI według pełnego klucza i omówienia.</p>
+      </div>
+    </article>
+  </div>
+</div></section>
+
+<section class="band" id="przedmioty"><div class="in">
+  <div class="head"><h2>Pięć przedmiotów, przerobionych do dna</h2><p class="sub">Mniej przedmiotów niż gdzie indziej, ale w każdym tysiące fiszek i zadań, sprawdzonych i przeliczonych ręcznie.</p></div>
+  <div class="chips" id="tabs" role="group" aria-label="Przedmiot"></div>
+  <div class="sp" id="sp"></div>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="in">
+  <div class="head"><h2>18 minut dziennie, ułożone za Ciebie</h2><p class="sub">Sesja dnia zaczyna od Twoich najsłabszych poddziałów. Nie tracisz czasu na wybieranie, od czego zacząć.</p></div>
+  <div class="steps" id="steps"></div>
+</div></section>
+
+<section class="band paper" id="cennik"><div class="in">
+  <div class="head"><h2>Płacisz tylko za swoje przedmioty</h2><p class="sub">Zaznacz, co zdajesz. Od trzech przedmiotów cena się nie zmienia, więc resztę dostajesz w pakiecie.</p></div>
+  <div class="cfg">
+    <div class="panel">
+      <div class="seg" role="group" aria-label="Okres"><button id="o-mat" aria-pressed="true">Do matury</button><button id="o-mies" aria-pressed="false">Co miesiąc</button></div>
+      <p class="lab">Twoje przedmioty</p>
+      <div class="chips" id="cp" role="group" aria-label="Przedmioty"></div>
+      <div id="hint"></div>
+      <div class="inc"><span>Fiszki, zadania i arkusze z omówieniem</span><span>Podcast z pytaniami</span><span>Plan nauki i prognoza wyniku</span><span>BLIK, karta, Przelewy24</span></div>
+    </div>
+    <div class="sum" id="sum" aria-live="polite"></div>
+  </div>
+  <div class="free"><p><b>Darmowe konto:</b> codzienna porcja fiszek i pytań, odcinek podcastu i 3 oceny AI. Bez karty i bez limitu czasu.</p><a class="btn" href="https://app.indexlab.pl/">Załóż konto</a></div>
+</div></section>
+
+<section class="band olymp" id="kursy"><div class="in">
+  <div class="head"><h2 style="color:#fff">Kursy olimpijskie za ułamek ceny zajęć na żywo</h2><p class="sub">Samodzielna nauka w osobnej aplikacji: prezentacje, fiszki, arkusze próbne z kluczem i wsparcie mailowe. To samo konto co do matury.</p></div>
+  <div class="oc-grid">
+    <article class="oc main">
+      <span class="badge">Dostępny</span>
+      <h3>Olimpiada Wiedzy o Prawach Człowieka</h3>
+      <p>Pełny kurs na wszystkie etapy. Uprawnienia rekrutacyjne m.in. na prawo i kierunki społeczne, zależnie od uczelni.</p>
+      <ul><li><b>19</b>prezentacji</li><li><b>2553</b>fiszki</li><li><b>8</b>arkuszy próbnych</li><li><b>3</b>etapy olimpiady</li></ul>
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;margin-top:auto"><span class="pr">249 zł</span><a class="btn pri" style="background:var(--navy);border-color:var(--navy);color:#fff" href="mailto:kontakt.indexlab@gmail.com?subject=Kurs%20OWoPC">Zapytaj o dostęp</a></div>
+    </article>
+    <article class="oc">
+      <span class="badge" style="background:rgba(255,255,255,.14)">W przygotowaniu</span>
+      <h3 style="color:#fff">Kolejne olimpiady</h3>
+      <p>Napisz, do której olimpiady się przygotowujesz. Damy znać, gdy kurs będzie gotowy.</p>
+      <div class="soonl"><div><b>Olimpiada Wiedzy o Prawie</b><small>wkrótce</small></div><div><b>Olimpiada Znajomości Afryki</b><small>wkrótce</small></div><div><b>Olimpiada WOS</b><small>w planach</small></div></div>
+      <a class="btn" style="background:transparent;color:#fff;border-color:rgba(255,255,255,.4);margin-top:auto" href="mailto:kontakt.indexlab@gmail.com?subject=Lista%20oczekuj%C4%85cych%20%E2%80%94%20kurs%20olimpijski">Zapisz się na listę</a>
+    </article>
+  </div>
+</div></section>
+
+<!-- KALKULATOR: start -->
+<section class="band paper" style="padding-block:clamp(40px,5vw,72px)"><div class="in" style="display:flex;flex-wrap:wrap;gap:20px 40px;align-items:center;justify-content:space-between">
+  <div><h2 style="font-size:clamp(28px,3.4vw,44px)">Ile punktów masz na wymarzony kierunek?</h2><p class="sub" style="margin-top:12px">Kalkulator punktów 2027/2028 według zasad 14 uczelni — ponad 600 kierunków z progami z ostatnich lat. Wybiera za Ciebie najkorzystniejsze przedmioty.</p></div>
+  <a class="btn pri" href="kalkulator/">Policz punkty <span class="str">→</span></a>
+</div></section>
+<!-- KALKULATOR: koniec -->
+<section class="band dark ebook" id="ebook"><div class="in eb">
+  <div class="cover">
+    <div class="free-tag"><svg class="gw" viewBox="0 0 100 100" aria-hidden="true"><path d="M50 2Q55 45 98 50Q55 55 50 98Q45 55 2 50Q45 45 50 2Z" fill="currentColor"/></svg><span>ZA<br>DARMO</span></div>
+    <img src="img/ebook-okladka.webp" width="707" height="1000" alt="Okładka e-booka „Najlepsze olimpiady 2026/2027”, edycja 2026/2027" loading="lazy">
+  </div>
+  <div>
+    <span class="k" style="color:#a3a5a1">Darmowy e-book · edycja 2026/2027</span>
+    <h2 style="margin-top:14px">20 najlepszych olimpiad, które otwierają drzwi na studia</h2>
+    <p class="sub">Przewodnik po olimpiadach interdyscyplinarnych i tematycznych: uprawnienia na 31 uczelniach, typowy kalendarz etapów, ocena trudności i linki do oficjalnych stron.</p>
+    <div class="efacts"><div><b>20</b><span>olimpiad i konkursów</span></div><div><b>31</b><span>uczelni przeanalizowanych</span></div><div><b>4</b><span>grupy tematyczne</span></div><div><b>1–5</b><span>ocena dostępności</span></div></div>
+    <div class="egroups">
+      <div class="etabs" role="tablist" id="etabs"></div>
+      <ul class="elist" id="elist"></ul>
+    </div>
+    <form class="eform" id="eform" novalidate>
+      <label class="sr" for="e-mail">Twój adres e-mail</label>
+      <div class="erow"><input id="e-mail" name="email" type="email" inputmode="email" autocomplete="email" placeholder="Twój adres e-mail" required><button class="btn pri" type="submit" id="e-wyslij">Wyślij mi e-book <span class="str">→</span></button></div>
+      <input class="sr" type="text" name="www" id="e-www" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <label class="ezgoda"><input type="checkbox" id="e-zgoda"><span>Chcę dostawać od IndexLab maile o nowych kursach, materiałach i olimpiadach (ok. 2 w miesiącu). Mam co najmniej 16 lat albo zgodę rodzica. Mogę wypisać się w każdej chwili.</span></label>
+      <p class="einfo" id="e-info" role="status" aria-live="polite"></p>
+      <small class="enota">PDF, 169 stron · wyślemy link do pobrania na podany adres · zapis na newsletter potwierdzasz osobnym przyciskiem w mailu · stan danych: grudzień 2026 · <a href="https://app.indexlab.pl/prawne/prywatnosc.html">polityka prywatności</a></small>
+    </form>
+  </div>
+</div></section>
+
+<section class="band" id="faq"><div class="in faq">
+  <div><h2>Pytania przed zakupem</h2><p class="sub">Nie ma tu odpowiedzi? Napisz na <a href="mailto:kontakt.indexlab@gmail.com">kontakt.indexlab@gmail.com</a>.</p></div>
+  <div>
+    <details open><summary>Czy mogę zrezygnować z subskrypcji?</summary><p>Tak, w każdej chwili w aplikacji, w zakładce Plany. Dostęp trwa do końca opłaconego miesiąca i kolejne płatności nie są pobierane.</p></details>
+    <details><summary>Co się dzieje po maturze?</summary><p>Plan „do matury” kończy się 31 maja 2027 r. i nie odnawia się sam. Nic nie musisz anulować.</p></details>
+    <details><summary>Czy rodzic może zapłacić za mnie?</summary><p>Tak. Dostęp trafia na konto, z którego rozpoczęto zakup, nawet jeśli w płatności podano inny e-mail albo kartę rodzica.</p></details>
+    <details><summary>Czym różni się darmowe konto od płatnego?</summary><p>Darmowe konto daje codzienną porcję fiszek i pytań, odcinek podcastu i 3 oceny AI. Płatny plan odblokowuje cały materiał wybranych przedmiotów, arkusze z omówieniem, próbne matury i wyższy limit ocen AI.</p></details>
+    <details><summary>Czy działa na telefonie bez internetu?</summary><p>Aplikację instalujesz na ekranie głównym telefonu. Fiszki i zadania z pobranych działów działają offline, a postępy zapisują się po połączeniu.</p></details>
+    <details><summary>Skąd są zadania?</summary><p>Zadania autorskie piszemy sami i przeliczamy ręcznie. Do arkuszy CKE dajemy link do źródła i własne omówienie. IndexLab nie jest związany z Centralną Komisją Egzaminacyjną.</p></details>
+    <details><summary>Czy e-book naprawdę jest za darmo?</summary><p>Tak. Podajesz tylko adres e-mail, na który wyślemy link do pobrania. Wiadomości o nowych kursach dostaniesz tylko, jeśli zaznaczysz na to zgodę.</p></details>
+  </div>
+</div></section>
+
+<section class="band dark end">
+  <svg class="gw1" viewBox="0 0 100 100" aria-hidden="true"><path d="M50 2Q55 45 98 50Q55 55 50 98Q45 55 2 50Q45 45 50 2Z" fill="currentColor"/></svg><svg class="gw2" viewBox="0 0 100 100" aria-hidden="true"><path d="M50 2Q55 45 98 50Q55 55 50 98Q45 55 2 50Q45 45 50 2Z" fill="currentColor"/></svg>
+  <div class="in" style="position:relative">
+    <h2>Do matury <span id="dni-koniec">150</span>&nbsp;dni. Każdy się liczy.</h2>
+    <p class="sub">Pierwsza sesja zajmie Ci 18 minut. Załóż darmowe konto, a plan na każdy kolejny dzień ułoży się sam.</p>
+    <div class="ctas"><a class="btn pri" href="https://app.indexlab.pl/">Załóż darmowe konto <span class="str">→</span></a><a class="btn" href="#ebook">Pobierz e-book</a></div>
+  </div>
+</section>
+</main>
+
+<footer class="band dark" style="padding-block:56px 32px"><div class="in">
+  <div><a class="logo" href="#" aria-label="IndexLab"><svg class="znak" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="14.14 14.14 171.72 171.72"><circle cx="100" cy="100" r="76" fill="none" stroke="currentColor" stroke-width="7"/><path d="M92.509765625 145.5325H107.490234375V91.9075H92.509765625Z" fill="currentColor"/><path d="M100.00,54.47 Q101.87,68.20 115.60,70.07 Q101.87,71.94 100.00,85.67 Q98.13,71.94 84.40,70.07 Q98.13,68.20 100.00,54.47Z" fill="currentColor"/></svg><svg class="nazwa" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="3.73 18.89 378.32 95.83"><path d="M15.078125 110.0H29.482421875V58.4375H15.078125ZM51.04296875 81.337890625C51.04296875 73.330078125 55.193359375 69.765625 61.150390625 69.765625C67.15625 69.765625 70.623046875 73.427734375 70.623046875 80.361328125V110.0H84.978515625V77.724609375C84.978515625 64.6875 77.8984375 57.36328125 66.912109375 57.36328125C59.490234375 57.36328125 54.265625 60.68359375 50.798828125 66.54296875V58.4375H36.638671875V110.0H51.04296875ZM112.251953125 111.07421875C119.0390625 111.07421875 124.556640625 108.095703125 127.53515625 102.08984375H127.583984375V110.0H141.744140625V37.24609375H127.388671875V65.56640625H127.33984375C124.01953125 60.0 118.84375 57.36328125 112.154296875 57.36328125C98.970703125 57.36328125 89.9375 68.349609375 89.9375 84.169921875C89.9375 100.33203125 98.775390625 111.07421875 112.251953125 111.07421875ZM115.962890625 99.35546875C108.98046875 99.35546875 104.439453125 93.837890625 104.439453125 84.169921875C104.439453125 74.501953125 108.98046875 68.984375 115.962890625 68.984375C123.23828125 68.984375 128.072265625 74.990234375 128.072265625 84.169921875C128.072265625 93.3984375 123.23828125 99.35546875 115.962890625 99.35546875ZM172.484375 111.171875C184.984375 111.171875 194.9453125 104.04296875 196.849609375 93.7890625H183.71484375C182.396484375 97.79296875 178.5390625 100.380859375 172.923828125 100.380859375C165.35546875 100.380859375 160.9609375 95.44921875 160.716796875 87.83203125H197.38671875V83.974609375C197.38671875 68.251953125 187.181640625 57.265625 171.99609375 57.265625C157.201171875 57.265625 146.703125 68.544921875 146.703125 84.267578125C146.703125 99.94140625 156.859375 111.171875 172.484375 111.171875ZM160.814453125 78.65234375C161.595703125 72.20703125 165.84375 68.203125 172.2890625 68.203125C178.783203125 68.203125 183.080078125 72.20703125 183.8125 78.65234375ZM197.609375 110.0H213.33203125L218.60546875 102.08984375C220.509765625 98.96484375 222.21875 96.1328125 223.9765625 93.251953125C225.63671875 96.1328125 227.345703125 98.96484375 229.201171875 102.08984375L234.376953125 110.0H250.1484375L231.935546875 83.388671875L249.318359375 58.4375H233.83984375L229.201171875 65.6640625C227.345703125 68.642578125 225.734375 71.42578125 224.123046875 74.208984375C222.51171875 71.42578125 220.900390625 68.642578125 219.142578125 65.6640625L214.6015625 58.4375H198.87890625L216.06640625 83.73046875ZM267.216796875 37.24609375H252.8125V110.0H267.216796875ZM290.14453125 110.87890625C298.0546875 110.87890625 302.498046875 107.75390625 305.232421875 102.724609375H305.427734375V110.0H319.490234375V75.0390625C319.490234375 64.00390625 311.384765625 57.36328125 297.2734375 57.36328125C283.11328125 57.36328125 274.71484375 64.1015625 274.080078125 74.74609375H287.60546875C287.947265625 70.791015625 291.462890625 68.056640625 296.833984375 68.056640625C302.107421875 68.056640625 305.28125 70.693359375 305.28125 74.501953125V74.84375C305.28125 78.1640625 301.9609375 78.603515625 292.537109375 79.53125C281.794921875 80.5078125 272.419921875 83.828125 272.419921875 95.44921875C272.419921875 105.751953125 279.841796875 110.87890625 290.14453125 110.87890625ZM294.1484375 100.869140625C289.314453125 100.869140625 286.189453125 98.720703125 286.189453125 95.05859375C286.189453125 90.95703125 290.095703125 89.052734375 295.02734375 88.3203125C299.666015625 87.587890625 303.71875 86.904296875 305.37890625 85.9765625V91.15234375C305.37890625 96.71875 301.08203125 100.869140625 294.1484375 100.869140625ZM356.1875 111.07421875C369.6640625 111.07421875 378.501953125 100.33203125 378.501953125 84.169921875C378.501953125 68.349609375 369.46875 57.36328125 356.28515625 57.36328125C349.595703125 57.36328125 344.419921875 60.0 341.099609375 65.56640625H341.05078125V37.24609375H326.646484375V110.0H340.85546875V102.08984375H340.904296875C343.8828125 108.095703125 349.400390625 111.07421875 356.1875 111.07421875ZM352.4765625 99.35546875C345.201171875 99.35546875 340.3671875 93.3984375 340.3671875 84.169921875C340.3671875 74.990234375 345.201171875 68.984375 352.4765625 68.984375C359.458984375 68.984375 364.0 74.501953125 364.0 84.169921875C364.0 93.837890625 359.458984375 99.35546875 352.4765625 99.35546875Z" fill="currentColor"/><path d="M22.28,22.44 Q24.08,35.64 37.28,37.44 Q24.08,39.24 22.28,52.44 Q20.48,39.24 7.28,37.44 Q20.48,35.64 22.28,22.44Z" fill="currentColor"/></svg></a><p style="color:#a3a5a1;margin-top:14px;max-width:36ch;font-size:15px">Aplikacja do matury rozszerzonej i kursy olimpijskie.</p></div>
+  <div><h4>Produkty</h4><ul><li><a href="https://app.indexlab.pl/">Aplikacja maturalna</a></li><li><a href="#kursy">Kursy olimpijskie</a></li><li><a href="#ebook">Darmowy e-book</a></li><li><a href="#cennik">Cennik</a></li></ul></div>
+  <div><h4>Pomoc</h4><ul><li><a href="#faq">Pytania i odpowiedzi</a></li><li><a href="mailto:kontakt.indexlab@gmail.com">kontakt.indexlab@gmail.com</a></li></ul></div>
+  <div><h4>Dokumenty</h4><ul><li><a href="https://app.indexlab.pl/prawne/regulamin.html">Regulamin</a></li><li><a href="https://app.indexlab.pl/prawne/prywatnosc.html">Polityka prywatności</a></li></ul></div>
+</div>
+<div class="legal"><span>© <span id="rok">2026</span> IndexLab</span><span>Strona nie używa plików cookies ani narzędzi śledzących.</span></div>
+</footer>
+
+<script src="strona.js" defer></script>
+</body>
+</html>

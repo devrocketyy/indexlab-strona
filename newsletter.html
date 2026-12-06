@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Newsletter — IndexLab</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+<style>
+@font-face{font-family:"Inter Tight";src:url("fonty/inter-tight-latin-wght-normal.woff2") format("woff2");font-weight:100 900;font-display:swap}
+@font-face{font-family:"Inter Tight";src:url("fonty/inter-tight-latin-ext-wght-normal.woff2") format("woff2");font-weight:100 900;font-display:swap;unicode-range:U+0100-02AF}
+@font-face{font-family:"Inter";src:url("fonty/inter-latin-wght-normal.woff2") format("woff2");font-weight:100 900;font-display:swap}
+@font-face{font-family:"Inter";src:url("fonty/inter-latin-ext-wght-normal.woff2") format("woff2");font-weight:100 900;font-display:swap;unicode-range:U+0100-02AF}
+:root{color-scheme:light}
+*{box-sizing:border-box}
+body{margin:0;min-height:100svh;display:grid;place-items:center;background:#f2f2f1;color:#0c0c0c;font:16px/1.55 Inter,system-ui,sans-serif;padding:24px}
+main{max-width:520px;text-align:center}
+svg.g{width:52px;height:52px}
+h1{font:800 clamp(32px,6vw,46px)/1.05 "Inter Tight",sans-serif;letter-spacing:-.04em;margin:22px 0 14px}
+p{color:#5d5f5c;margin:0 0 12px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 24px;border-radius:999px;background:#0c0c0c;color:#f2f2f1;font-weight:600;text-decoration:none;margin:14px 6px 0;border:0;font-size:16px;cursor:pointer}
+.btn.j{background:transparent;color:#0c0c0c;border:1.5px solid #d6d7d4}
+small{display:block;margin-top:26px;color:#8a8c88;font-size:13px}
+small a{color:#5d5f5c}
+</style>
+</head>
+<body>
+<main>
+  <svg class="g" viewBox="0 0 100 100" aria-hidden="true"><path d="M50 2Q55 45 98 50Q55 55 50 98Q45 55 2 50Q45 45 50 2Z" fill="currentColor"/></svg>
+  <h1 id="t">Newsletter IndexLab</h1>
+  <div id="o"><p>Ten link jest nieprawidłowy albo wygasł.</p></div>
+  <small>Pytania? Napisz: kontakt.indexlab@gmail.com · <a href="https://app.indexlab.pl/prawne/prywatnosc.html">Polityka prywatności</a></small>
+</main>
+<script>
+{
+const q = new URLSearchParams(location.search), s = q.get('s'), t = q.get('t') || '';
+const API = 'https://fepprnkhuotbeyuqpqid.supabase.co/functions/v1/newsletter';
+const ok = /^[0-9a-f-]{36}$/i.test(t);
+const T = {
+  potwierdzono: ['Zapis potwierdzony ✦', '<p>Dzięki! Będziesz dostawać od nas maile o nowych kursach, materiałach i olimpiadach — ok. 2 w miesiącu.</p><p>W każdym mailu jest link „Wypisz się”, który działa od razu.</p><a class="btn" href="/">Wróć na stronę IndexLab</a>' + (ok ? `<a class="btn j" href="${API}?a=wypisz&t=${t}">Jednak się wypisz</a>` : '')],
+  wypisano: ['Wypisano z newslettera', '<p>Nie będziesz już dostawać od nas maili marketingowych. E-book i konto w aplikacji (jeśli masz) zostają bez zmian.</p><p>Zmienisz zdanie? Zapiszesz się ponownie przy formularzu e-booka na stronie.</p><a class="btn" href="/">Wróć na stronę IndexLab</a>'],
+  blad: ['Coś poszło nie tak', '<p>Ten link jest nieprawidłowy albo już nieaktualny. Jeśli chcesz się wypisać lub zapisać, napisz do nas — zrobimy to ręcznie.</p><a class="btn" href="/">Wróć na stronę IndexLab</a>'],
+};
+if (T[s]) { document.getElementById('t').textContent = T[s][0]; document.getElementById('o').innerHTML = T[s][1]; }
+}
+</script>
+</body>
+</html>
