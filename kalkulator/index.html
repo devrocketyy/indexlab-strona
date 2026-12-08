@@ -11,7 +11,7 @@
 <link rel="icon" href="../img/favicon.svg" type="image/svg+xml">
 <!-- FUNKCJA TESTOWA: kalkulator = folder strona/kalkulator/ + bloki KALKULATOR w ../index.html (instrukcja usunięcia: README.md w tym folderze). -->
 <script>
-(()=>{const PRYWATNA=true,SHA='980fb41d7bfee5062b0862055bffccf56fc39d360a05fdb17c7d2782cfd0ed1c';
+(()=>{const PRYWATNA=false,SHA='980fb41d7bfee5062b0862055bffccf56fc39d360a05fdb17c7d2782cfd0ed1c';
 if(!PRYWATNA)return;const d=document.documentElement;d.classList.add('zamk');
 const m=location.search.match(/[?&]klucz=([^&#]+)/);
 if(m){try{localStorage.setItem('ixl-klucz',decodeURIComponent(m[1]))}catch(e){}history.replaceState(null,'',location.pathname+location.hash)}

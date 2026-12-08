@@ -23,9 +23,9 @@
 <meta property="og:image" content="https://indexlab.pl/img/ebook-okladka-jasna.webp">
 <link rel="stylesheet" href="styl.css">
 <!-- Tryb prywatny (przed premierą): bez klucza widać tylko ekran „Wkrótce”. Ten sam klucz co w aplikacji:
-     otwórz raz https://indexlab.pl/?klucz=TWÓJ_KLUCZ (przeglądarka zapamięta dostęp). Aby opublikować: PRYWATNA = false. -->
+     (wyłączone — zastąpione blokadą hasłem z brama.js). -->
 <script>
-(()=>{const PRYWATNA=true,SHA='980fb41d7bfee5062b0862055bffccf56fc39d360a05fdb17c7d2782cfd0ed1c';
+(()=>{const PRYWATNA=false,SHA='980fb41d7bfee5062b0862055bffccf56fc39d360a05fdb17c7d2782cfd0ed1c';
 if(!PRYWATNA)return;const d=document.documentElement;d.classList.add('zamk');
 const m=location.search.match(/[?&]klucz=([^&#]+)/);
 if(m){try{localStorage.setItem('ixl-klucz',decodeURIComponent(m[1]))}catch(e){}history.replaceState(null,'',location.pathname+location.hash)}
