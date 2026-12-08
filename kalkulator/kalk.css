@@ -181,3 +181,16 @@ button.usun:hover{background:var(--card);color:var(--bad)}
 .pbar em{position:absolute;top:-4px;bottom:-4px;width:2px;background:#ff7a2e}
 .zapasinfo{margin:0 0 12px;padding:14px 18px;border-radius:16px;background:var(--paper);font-size:15px}.zapasinfo b{font-family:"Inter Tight",Inter,sans-serif;font-size:18px;color:var(--ok)}
 .kier .pk em.zp{display:block;font:600 12px Inter,sans-serif;font-style:normal}.kier .pk em.zp.ok{color:var(--ok)}.kier .pk em.zp.bad{color:var(--bad)}
+/* karta kierunku — wersja clean */
+.kier{border-radius:16px;margin-bottom:8px;box-shadow:none}
+.kier summary{grid-template-columns:auto 1fr auto;gap:8px 14px;padding:14px 18px 16px}
+.kier .u{display:flex;align-items:center;gap:6px;font-size:11px;letter-spacing:.04em;padding:0;background:none;color:var(--mut)}
+.kier .u .gw{order:-1;margin:0;font-size:16px}
+.kier .n{font-size:16px;line-height:1.25}
+.kier .n small{font-size:12.5px;margin-top:2px}
+.kier .pk b{font-size:22px}
+.kier .pk small{font-size:12px}
+.kier summary .bar{padding:0;height:5px;margin-top:4px;background:color-mix(in srgb,var(--ink) 7%,transparent)}
+.kier summary .bar i:not(.ok):not(.mid):not(.bad){background:color-mix(in srgb,var(--ink) 70%,transparent)}
+.kier summary .bar em{top:-4px;bottom:-4px;width:2px}
+.kier summary .bar em{opacity:.55}
