@@ -30,12 +30,12 @@
   }
 
   var st = document.createElement('style');
-  st.textContent = 'body>*:not(#brama){display:none!important}#brama{position:fixed;inset:0;display:grid;place-items:center;background:#0c0c0d;color:#f2f2f1;font:16px/1.4 system-ui,sans-serif;z-index:99999;padding:16px}#brama form{display:grid;gap:12px;width:min(320px,100%)}#brama input,#brama button{font:inherit;padding:12px 14px;border-radius:10px;border:1px solid #444;background:#1a1a1c;color:inherit}#brama button{background:#f2f2f1;color:#0c0c0d;border:0;font-weight:600;cursor:pointer}#brama p{margin:0;opacity:.7;font-size:14px}';
+  st.textContent = 'html>body{display:none!important}#brama{position:fixed;inset:0;display:grid;place-items:center;background:#0c0c0d;color:#f2f2f1;font:16px/1.4 system-ui,sans-serif;z-index:99999;padding:16px}#brama form{display:grid;gap:12px;width:min(320px,100%)}#brama input,#brama button{font:inherit;padding:12px 14px;border-radius:10px;border:1px solid #444;background:#1a1a1c;color:inherit}#brama button{background:#f2f2f1;color:#0c0c0d;border:0;font-weight:600;cursor:pointer}#brama p{margin:0;opacity:.7;font-size:14px}';
   document.head.appendChild(st);
   function pokaz() {
     var d = document.createElement('div'); d.id = 'brama';
     d.innerHTML = '<form><strong>IndexLab — wkrótce</strong><p>Strona w przygotowaniu. Podaj hasło dostępu.</p><input type="password" autocomplete="current-password" placeholder="Hasło" required><button>Wejdź</button><p class="b" hidden>Nieprawidłowe hasło.</p></form>';
-    document.body.appendChild(d);
+    document.documentElement.appendChild(d);
     var f = d.querySelector('form'), inp = d.querySelector('input');
     inp.focus();
     f.addEventListener('submit', function (e) {
@@ -44,5 +44,5 @@
       else { d.querySelector('.b').hidden = false; inp.value = ''; }
     });
   }
-  if (document.body) pokaz(); else document.addEventListener('DOMContentLoaded', pokaz);
+  pokaz();
 })();
