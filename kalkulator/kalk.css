@@ -156,3 +156,28 @@ button.usun:hover{background:var(--card);color:var(--bad)}
 .zysk li span{flex:1 1 auto}
 .zysk li b{color:var(--ok);font-family:"Inter Tight",Inter,sans-serif;font-size:17px}
 .zysk li a{font-size:13px;font-weight:600;color:var(--ink);text-underline-offset:3px}
+.ile{margin:14px 0 6px;padding:16px 18px;border-radius:16px;border:1.5px solid color-mix(in srgb,var(--flame) 40%,var(--line));background:color-mix(in srgb,var(--flame) 6%,var(--card))}
+.ile h4{font-size:16px;margin-bottom:4px}
+.ile ul{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:6px}
+.ile li{display:grid;grid-template-columns:1fr auto auto auto;gap:10px;align-items:baseline}
+.ile .z{color:var(--mut);font-variant-numeric:tabular-nums}
+.ile .str{color:var(--mut)}
+.ile b{font-family:"Inter Tight",Inter,sans-serif;font-size:18px;color:var(--flame);font-variant-numeric:tabular-nums;min-width:3.2em;text-align:right}
+.gw{display:block;margin:6px auto 0;border:0;background:none;font-size:18px;line-height:1;cursor:pointer;color:var(--mut);padding:2px}
+.gw.on{color:var(--flame)}
+.gw:hover{transform:scale(1.15)}
+.por{background:var(--black);color:var(--white);border-radius:var(--r);padding:18px;margin-bottom:16px;--mut:#a3a5a1;--line:#2a2a2c}
+.porh{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+.porh h3{font-size:20px}
+.pors{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:10px}
+.pk2{position:relative;background:#1a1a1c;border-radius:16px;padding:14px 14px 16px;display:flex;flex-direction:column;gap:2px}
+.pk2 .gw{position:absolute;top:8px;right:8px;margin:0}
+.pk2 small{color:#a3a5a1;font-weight:600;font-size:12px}
+.pk2 b{font-size:15px;line-height:1.25;padding-right:20px}
+.pk2 .pw{margin-top:6px}.pk2 .v{font:800 28px "Inter Tight",sans-serif}
+.pk2 .pd{font-size:13px;font-weight:600}.pk2 .pd.ok{color:#4fc47f}.pk2 .pd.bad{color:#ff7b6e}
+.pbar{display:block;position:relative;height:6px;border-radius:9px;background:#2a2a2c;margin-top:8px}
+.pbar>i{position:absolute;top:0;bottom:0;left:0;border-radius:9px;background:#f2f2f1}
+.pbar em{position:absolute;top:-4px;bottom:-4px;width:2px;background:#ff7a2e}
+.zapasinfo{margin:0 0 12px;padding:14px 18px;border-radius:16px;background:var(--paper);font-size:15px}.zapasinfo b{font-family:"Inter Tight",Inter,sans-serif;font-size:18px;color:var(--ok)}
+.kier .pk em.zp{display:block;font:600 12px Inter,sans-serif;font-style:normal}.kier .pk em.zp.ok{color:var(--ok)}.kier .pk em.zp.bad{color:var(--bad)}

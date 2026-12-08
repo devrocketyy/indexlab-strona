@@ -2,6 +2,7 @@
 <html lang="pl">
 <head>
 <meta charset="utf-8">
+<script src="../brama.js"></script>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex">
 <title>Kalkulator punktów rekrutacyjnych 2027/2028 — IndexLab</title>
@@ -67,8 +68,9 @@ crypto.subtle.digest('SHA-256',new TextEncoder().encode(k)).then(b=>{const h=[..
     <div class="szukaj"><input id="szukaj" type="search" placeholder="Szukaj kierunku, np. psychologia" aria-label="Szukaj kierunku"></div>
     <div class="filtry">
       <div class="chipy" id="chipy" role="tablist" aria-label="Uczelnia"></div>
-      <label class="sortuj">Kolejność <select id="sort"><option value="ucz">wg uczelni</option><option value="pct">najlepiej dla mnie</option></select></label>
+      <label class="sortuj">Kolejność <select id="sort"><option value="ucz">wg uczelni</option><option value="pct">najwyższy wynik</option><option value="zapas">gdzie się dostanę</option></select></label>
     </div>
+    <div id="porownaj" hidden></div>
     <div id="wyniki" aria-live="polite"></div>
   </section>
 </div></section>

@@ -3,12 +3,13 @@
 const K=window.KALK, $=s=>document.querySelector(s);
 const NAZWA=Object.fromEntries(K.przedmioty);
 const KOL={bio:'var(--bio)',chem:'var(--che)',his:'var(--his)',wos:'var(--wos)',geo:'var(--geo)',mat:'#3b5bdb',biz:'#2b8a3e',hsz:'#d6336c',hmu:'#ae3ec9',gre:'#495057',pol:'#c2255c',ang:'#e8590c',obcy2:'#f08c00',fiz:'#1971c2',inf:'#5f3dc4',filoz:'#868e96',lac:'#a0522d'};
-let FILTR='all',wyn={};try{wyn=JSON.parse(localStorage.getItem('ixl-kalk')||'{}')}catch(e){}
+let FILTR='all',wyn={},ULUB=[];try{ULUB=JSON.parse(localStorage.getItem('ixl-ulub')||'[]')}catch(e){}
+try{wyn=JSON.parse(localStorage.getItem('ixl-kalk')||'{}')}catch(e){}
 try{const h=location.hash.match(/^#w=([\w.,:-]+)/);if(h){wyn={};h[1].split(',').forEach(x=>{const[k,v]=x.split(':');if(k&&isFinite(+v))wyn[k]=Math.max(0,Math.min(100,+v))})}}catch(e){}
 const num=v=>{const x=parseFloat(v);return isFinite(x)?Math.max(0,Math.min(100,x)):null};
 
 function wartosc(t,p){let mP=.6,wp,wr;let rp;if(p.includes(':')){[p,wp,wr,rp]=p.split(':');t='W'}else if(p.includes('~')){[p,mP]=p.split('~');mP=+mP;t='PRx'}
-  const P=wyn[p+'P'],R=wyn[p+'R'];if(t==='W'){if(+wp===0&&R==null)return null;if(P==null&&R==null)return null;if(rp)return R!=null?R*wr:(P??0)*wp;return Math.max((P??0)*wp,(R??0)*wr)}
+  const P=wyn[p+'P'],R=wyn[p+'R'];if(t==='W'){if(+wp===0&&R==null)return null;if(P==null&&R==null)return null;if(rp==='s')return (P??0)*wp+(R??0)*wr;if(rp)return R!=null?R*wr:(P??0)*wp;return Math.max((P??0)*wp,(R??0)*wr)}
   const a=P??0,b=R??0;if(P==null&&R==null)return null;
   if(t==='P')return P;if(t==='R')return R;
   if(t==='PR')return Math.max(a*.6,b);if(t==='PRx')return Math.max(a*mP,b);if(t==='PR1')return Math.max(a,b);
@@ -65,6 +66,14 @@ function podium(pusty){const ol=$('#top');ol.innerHTML='';$('#topPusty').hidden=
     li.innerHTML=`<span class="nr">${i+1}</span><span class="kn">${x.k.n}<small>${x.u.nazwa}</small></span><span class="kw ${x.st}">${x.d>=0?'+':''}${fmt(Math.round(x.d*10)/10)}<small>pkt do progu</small></span>`;ol.append(li)});
   if(!all.length){$('#topPusty').hidden=false;$('#topPusty').textContent='Uzupełnij wyniki z przedmiotów wymaganych na kierunkach z progami (np. biologia i chemia rozszerzona).'}}
 
+function ile(k,u,r){if(!k.progi)return '';const cel=k.progi[k.progi.length-1][1],rok=k.progi[k.progi.length-1][0];if(r.pkt>=cel)return '';
+  const ids=new Set();k.sk.forEach(c=>c.p.forEach(p=>ids.add(p.split(/[~:]/)[0])));const out=[];
+  ids.forEach(id=>{const kR=id+'R',old=wyn[kR];wyn[kR]=100;const mx=licz(k).pkt;if(mx<cel){if(old==null)delete wyn[kR];else wyn[kR]=old;return}
+    let lo=old??0,hi=100;for(let i=0;i<14;i++){const m=(lo+hi)/2;wyn[kR]=m;if(licz(k).pkt>=cel)hi=m;else lo=m}
+    if(old==null)delete wyn[kR];else wyn[kR]=old;out.push([id,Math.ceil(hi),old])});
+  out.sort((a,b)=>(a[1]-(a[2]??0))-(b[1]-(b[2]??0)));
+  if(!out.length)return `<div class="ile"><h4>Ile potrzebuję?</h4><p class="mut">Do progu z ${rok} r. (${fmt(cel)} pkt) nie wystarczy poprawa jednego przedmiotu. Trzeba podnieść kilka wyników naraz.</p></div>`;
+  return `<div class="ile"><h4>Ile potrzebuję do progu z ${rok} r. (${fmt(cel)} pkt)?</h4><p class="mut">Wystarczy jedna z tych zmian (rozszerzenie):</p><ul>${out.slice(0,4).map(([id,n,o])=>`<li><span>${NAZWA[id]}</span><span class="z">${o==null?'—':o+'%'}</span><span class="str">→</span><b>${n}%</b></li>`).join('')}</ul></div>`}
 const APP={bio:'biologia',chem:'chemia',his:'historia',wos:'wos',geo:'geografia'};
 function zysk(k,u,r){const base=r.pkt,out=[];const ids=new Set();k.sk.forEach(c=>c.p.forEach(p=>ids.add(p.split(/[~:]/)[0])));
   ids.forEach(id=>{const kR=id+'R',old=wyn[kR];if(old!=null&&old>=100)return;wyn[kR]=Math.min(100,(old??0)+10);const n=licz(k).pkt;if(old==null)delete wyn[kR];else wyn[kR]=old;
@@ -76,6 +85,12 @@ function zysk(k,u,r){const base=r.pkt,out=[];const ids=new Set();k.sk.forEach(c=
 const fmt=x=>x.toLocaleString('pl-PL',{maximumFractionDigits:2});
 const TRYB={PRx:'',P:'podst.',R:'rozsz.',PR:'P×0,6 lub R',PR1:'P lub R',PWR:'max(P; P+1,5R; 2,5R)'};
 
+function porownaj(pusty){const box=$('#porownaj');const L=[];K.uczelnie.forEach(u=>u.kierunki.forEach(k=>{if(ULUB.includes(u.id+'|'+k.n))L.push({u,k})}));
+  box.hidden=!L.length;if(!L.length){box.innerHTML='';return}
+  box.innerHTML=`<div class="por"><div class="porh"><h3>Twoje kierunki</h3><button type="button" class="wyczysc" data-czysc="1">wyczyść</button></div><div class="pors">${L.map(({u,k})=>{const r=licz(k),MX=k.max||u.max,pr=k.progi?k.progi[k.progi.length-1]:null,d=pr?r.pkt-pr[1]:null;
+    return `<div class="pk2"><button type="button" class="gw on" data-kid="${u.id}|${k.n}" aria-label="Usuń z porównania">★</button><small>${u.skrot}</small><b>${k.n}</b><div class="pw"><span class="v">${pusty?'—':fmt(r.pkt)}</span><span class="mut">/ ${MX}</span></div>
+    ${pr&&!pusty?`<div class="pd ${d>=0?'ok':'bad'}">${d>=0?'+':''}${fmt(Math.round(d*10)/10)} pkt do progu ${pr[0]}</div>`:`<div class="pd mut">${pr?'próg '+pr[0]+': '+fmt(pr[1]):'brak progów w zestawieniu'}</div>`}
+    <i class="pbar"><i style="width:${pusty?0:Math.min(100,r.pkt/MX*100)}%"></i>${pr?`<em style="left:${pr[1]/MX*100}%"></em>`:''}</i></div>`}).join('')}</div></div>`}
 function render(){
   const f=FILTR, lista=$('#wyniki');lista.innerHTML='';
   const wiersze=[];
@@ -83,25 +98,29 @@ function render(){
   K.uczelnie.forEach(u=>{if(f!=='all'&&f!==u.id)return;u.kierunki.forEach(k=>{if(q&&!(k.n+' '+u.nazwa+' '+u.skrot).toLowerCase().includes(q))return;wiersze.push({u,k,r:licz(k)})})});
   if(!wiersze.length)lista.innerHTML='<p class="mut" style="padding:20px">Nie znaleziono kierunku. Spróbuj innej nazwy albo uczelni.</p>';
   const pusty=!Object.values(wyn).some(v=>v!=null);
+  if($('#sort').value==='zapas'){const zp=x=>(x.r.pkt-x.k.progi[x.k.progi.length-1][1])/(x.k.max||x.u.max);
+    for(let i=wiersze.length-1;i>=0;i--){const x=wiersze[i];if(!x.k.progi||x.r.brak)wiersze.splice(i,1)}const tr=x=>x.k.progi[x.k.progi.length-1][1]/(x.k.max||x.u.max);wiersze.sort((a,b)=>{const pa=zp(a)>=0,pb=zp(b)>=0;if(pa!==pb)return pb-pa;return pa?tr(b)-tr(a):zp(b)-zp(a)});
+    const ile=wiersze.filter(x=>zp(x)>=0).length;lista.insertAdjacentHTML('beforeend',`<p class="zapasinfo">${pusty?'Wpisz wyniki, żeby zobaczyć, gdzie się dostajesz.':`Twój wynik przekracza ostatni próg na <b>${ile}</b> z ${wiersze.length} kierunków z progami. Na górze najtrudniejsze kierunki, na które się dostajesz, niżej te, do których brakuje najmniej. Kierunki, do których brakuje Ci przedmiotu, są ukryte.`}</p>`)}
   if($('#sort').value==='pct')wiersze.sort((a,b)=>b.r.pkt/(b.k.max||b.u.max)-a.r.pkt/(a.k.max||a.u.max));
-  podium(pusty);
+  podium(pusty);porownaj(pusty);
   if(!pusty)wiersze.sort((a,b)=>(a.r.brak>0)-(b.r.brak>0));
   wiersze.forEach(({u,k,r})=>{
     const MX=k.max||u.max, pct=r.pkt/MX*100, el=document.createElement('details');el.className='kier'+(!pusty&&r.brak?' niep':'');
     const ok=k.prog!=null?(r.pkt>=k.prog):null;
-    el.innerHTML=`<summary><span class="u">${u.skrot}</span><span class="n">${k.n}<small>${u.nazwa}</small></span>
-      <span class="pk"><b>${pusty?'—':fmt(r.pkt)}</b><small>/ ${MX}</small>${!pusty&&r.brak?'<em class="nie">brakuje przedmiotu</em>':''}</span>
+    const kid=u.id+'|'+k.n,ul=ULUB.includes(kid);
+    el.innerHTML=`<summary><span class="u">${u.skrot}<button type="button" class="gw${ul?' on':''}" data-kid="${kid}" aria-label="${ul?'Usuń z porównania':'Dodaj do porównania'}" title="Porównaj">${ul?'★':'☆'}</button></span><span class="n">${k.n}<small>${u.nazwa}</small></span>
+      <span class="pk"><b>${pusty?'—':fmt(r.pkt)}</b><small>/ ${MX}</small>${!pusty&&r.brak?'<em class="nie">brakuje przedmiotu</em>':''}${!pusty&&!r.brak&&k.progi?(()=>{const pp=k.progi[k.progi.length-1],d=Math.round((r.pkt-pp[1])*10)/10;return `<em class="zp ${d>=0?'ok':'bad'}">${d>=0?'+'+fmt(d)+' nad progiem':fmt(d)+' do progu'} ${pp[0]}</em>`})():''}</span>
       <span class="bar"><i class="${r.brak?'sz':stan(k,r.pkt)}" style="width:${pusty?0:pct}%"></i>${k.progi?`<em class="pp" style="left:${k.progi[k.progi.length-1][1]/MX*100}%" title="próg ${k.progi[k.progi.length-1][0]}"></em>`:''}${k.prog!=null?`<em style="left:${k.prog/MX*100}%" title="minimum z uchwały"></em>`:''}</span></summary>
       <div class="det">
-        <table>${r.wyb.map(x=>`<tr><td>${x.p?NAZWA[x.p]:'<span class="mut">brak wyniku — '+x.s.p.map(p=>NAZWA[p]).join(', ')+'</span>'}</td><td class="mut">${x.uw?(x.uw[2]==='r'?'R×'+x.uw[1].replace('.',',')+' (bez R: P×'+x.uw[0].replace('.',',')+')':(+x.uw[0]?'P×'+x.uw[0].replace('.',',')+' lub ':'')+'R×'+x.uw[1].replace('.',',')):x.m?'P×'+String(x.m).replace('.',',')+' lub R':TRYB[x.s.t]}</td><td>${x.uw?'':`× ${fmt(x.s.w)}${k.suma==='procent'?'%':''}`}</td><td><b>${fmt(Math.round(x.v*100)/100)}</b></td></tr>`).join('')}</table>
+        <table>${r.wyb.map(x=>`<tr><td>${x.p?NAZWA[x.p]:'<span class="mut">brak wyniku — '+x.s.p.map(p=>NAZWA[p]).join(', ')+'</span>'}</td><td class="mut">${x.uw?(x.uw[2]==='s'?'P×'+x.uw[0].replace('.',',')+' + R×'+x.uw[1].replace('.',','):x.uw[2]==='r'?'R×'+x.uw[1].replace('.',',')+' (bez R: P×'+x.uw[0].replace('.',',')+')':(+x.uw[0]?'P×'+x.uw[0].replace('.',',')+' lub ':'')+'R×'+x.uw[1].replace('.',',')):x.m?'P×'+String(x.m).replace('.',',')+' lub R':TRYB[x.s.t]}</td><td>${x.uw?'':`× ${fmt(x.s.w)}${k.suma==='procent'?'%':''}`}</td><td><b>${fmt(Math.round(x.v*100)/100)}</b></td></tr>`).join('')}</table>
         ${k.prog!=null?`<p class="${ok?'ok':'bad'}">${ok?'✓':'✗'} Minimum z uchwały: ${k.prog} pkt${ok?' — spełnione':''}. To nie jest próg przyjęcia z listy rankingowej.</p>`:''}
         ${r.wym.length?`<p class="bad">✗ Wymagane minimum: ${r.wym.map(([p,m])=>NAZWA[p]+' rozsz. '+m+'%').join(', ')}.</p>`:''}
         ${r.brak?`<p class="mut">Brakuje ${r.brak} ${r.brak>1?'przedmiotów':'przedmiotu'} — wpisz wynik, żeby wynik był pełny.</p>`:''}
         <div class="zslot"></div>
         ${analiza(k,u,r.pkt,pusty)}
-        <p class="src">${u.akt}${k.s?`, s. ${k.s}`:''}${k.zal?` · <a href="https://rekrutacja-info.wum.edu.pl/sites/rekrutacja-info.wum.edu.pl/files/uchwala_senatu_42-2026_zalacznik_zalacznik_${k.zal}.pdf" target="_blank" rel="noopener">zał. ${k.zal} (ten kierunek)</a>`:''} · <a href="${u.zrodlo}" target="_blank" rel="noopener">${u.zrodloNazwa||'uchwała (PDF)'}</a>${k.url?` · <a href="${k.url}" target="_blank" rel="noopener">strona kierunku</a>`:''}${u.zrodlo2?` · <a href="${u.zrodlo2}" target="_blank" rel="noopener">zał. z przedmiotami</a>`:''}${u.uwaga?`<br>${u.uwaga}`:''}</p>
+        <p class="src">${u.akt}${k.s?`, s. ${k.s}`:''}${k.zal?` · <a href="${u.zalUrl?u.zalUrl.replace('{z}',k.zal):`https://rekrutacja-info.wum.edu.pl/sites/rekrutacja-info.wum.edu.pl/files/uchwala_senatu_42-2026_zalacznik_zalacznik_${k.zal}.pdf`}" target="_blank" rel="noopener">${u.zalUrl?'zasady tego kierunku':'zał. '+k.zal+' (ten kierunek)'}</a>`:''} · <a href="${u.zrodlo}" target="_blank" rel="noopener">${u.zrodloNazwa||'uchwała (PDF)'}</a>${k.url?` · <a href="${k.url}" target="_blank" rel="noopener">strona kierunku</a>`:''}${u.zrodlo2?` · <a href="${u.zrodlo2}" target="_blank" rel="noopener">zał. z przedmiotami</a>`:''}${u.uwaga?`<br>${u.uwaga}`:''}</p>
       </div>`;
-    el.addEventListener('toggle',()=>{const z=el.querySelector('.zslot');if(el.open&&z&&!z.dataset.ok&&Object.keys(wyn).length){z.dataset.ok=1;z.innerHTML=zysk(k,u,licz(k))}});
+    el.addEventListener('toggle',()=>{const z=el.querySelector('.zslot');if(el.open&&z&&!z.dataset.ok&&Object.keys(wyn).length){z.dataset.ok=1;const rr=licz(k);z.innerHTML=ile(k,u,rr)+zysk(k,u,rr)}});
     lista.append(el);});
 }
 
@@ -128,7 +147,10 @@ pola();
 $('#udostepnij').onclick=async()=>{const q=Object.entries(wyn).map(([k,v])=>k+':'+v).join(',');const url=location.href.split('#')[0]+'#w='+q;
   try{if(navigator.share){await navigator.share({title:'Moje punkty — kalkulator IndexLab',url});return}await navigator.clipboard.writeText(url);$('#udostepnij').textContent='Skopiowano link ✓';setTimeout(()=>$('#udostepnij').textContent='Udostępnij wynik',2000)}catch(e){prompt('Skopiuj link:',url)}};
 const ch=$('#chipy');[['all','Wszystkie'],...K.uczelnie.map(u=>[u.id,u.skrot])].forEach(([id,n])=>{const b=document.createElement('button');b.type='button';b.role='tab';b.textContent=n;b.dataset.id=id;b.setAttribute('aria-selected',id===FILTR);if(id!=='all')b.title=K.uczelnie.find(u=>u.id===id).nazwa;ch.append(b)});
-ch.onclick=e=>{const b=e.target.closest('button');if(!b)return;FILTR=b.dataset.id;ch.querySelectorAll('button').forEach(x=>x.setAttribute('aria-selected',x===b));render()};$('#sort').onchange=render;let tq;$('#szukaj').addEventListener('input',()=>{clearTimeout(tq);tq=setTimeout(render,120)});
+ch.onclick=e=>{const b=e.target.closest('button');if(!b)return;FILTR=b.dataset.id;ch.querySelectorAll('button').forEach(x=>x.setAttribute('aria-selected',x===b));render()};$('#sort').onchange=render;
+document.addEventListener('click',e=>{const g=e.target.closest('[data-kid]');const c=e.target.closest('[data-czysc]');if(c){ULUB=[];try{localStorage.setItem('ixl-ulub','[]')}catch(x){}render();return}
+  if(!g)return;e.preventDefault();e.stopPropagation();const id=g.dataset.kid;ULUB=ULUB.includes(id)?ULUB.filter(x=>x!==id):[...ULUB,id].slice(-6);try{localStorage.setItem('ixl-ulub',JSON.stringify(ULUB))}catch(x){}
+  const open=[...document.querySelectorAll('details.kier[open] [data-kid]')].map(x=>x.dataset.kid);render();open.forEach(o=>{const el=document.querySelector(`#wyniki [data-kid="${CSS.escape(o)}"]`);el&&el.closest('details').setAttribute('open','')})},true);let tq;$('#szukaj').addEventListener('input',()=>{clearTimeout(tq);tq=setTimeout(render,120)});
 $('#stan').textContent=K.stan;$('#ile').textContent=K.uczelnie.reduce((a,u)=>a+u.kierunki.length,0);
 $('#wkr').textContent=K.wkrotce.join(', ');$('#ileU').textContent=K.uczelnie.length;
 const nav=$('#nav'),mob=$('#mob');addEventListener('scroll',()=>nav.classList.toggle('sc',scrollY>8),{passive:true});
