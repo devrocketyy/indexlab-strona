@@ -1,3 +1,4 @@
+// Nakładka zasłania stronę, ale jej nie ukrywa (display:none psuło animacje i liczniki).
 // Tymczasowa blokada strony hasłem (przed premierą). To blokada „dla ludzi”, nie sejf:
 // repozytorium strony jest publiczne. W pliku jest tylko skrót SHA-256 hasła.
 // Wyłączenie: usuń <script src="brama.js"> z plików HTML (instrukcja: strona/README.md).
@@ -30,8 +31,9 @@
   }
 
   var st = document.createElement('style');
-  st.textContent = 'html>body{display:none!important}#brama{position:fixed;inset:0;display:grid;place-items:center;background:#0c0c0d;color:#f2f2f1;font:16px/1.4 system-ui,sans-serif;z-index:99999;padding:16px}#brama form{display:grid;gap:12px;width:min(320px,100%)}#brama input,#brama button{font:inherit;padding:12px 14px;border-radius:10px;border:1px solid #444;background:#1a1a1c;color:inherit}#brama button{background:#f2f2f1;color:#0c0c0d;border:0;font-weight:600;cursor:pointer}#brama p{margin:0;opacity:.7;font-size:14px}';
+  st.textContent = 'html.brama-on,html.brama-on body{overflow:hidden!important}#brama{position:fixed;inset:0;display:grid;place-items:center;background:#0c0c0d;color:#f2f2f1;font:16px/1.4 system-ui,sans-serif;z-index:99999;padding:16px}#brama form{display:grid;gap:12px;width:min(320px,100%)}#brama input,#brama button{font:inherit;padding:12px 14px;border-radius:10px;border:1px solid #444;background:#1a1a1c;color:inherit}#brama button{background:#f2f2f1;color:#0c0c0d;border:0;font-weight:600;cursor:pointer}#brama p{margin:0;opacity:.7;font-size:14px}';
   document.head.appendChild(st);
+  document.documentElement.classList.add('brama-on');
   function pokaz() {
     var d = document.createElement('div'); d.id = 'brama';
     d.innerHTML = '<form><strong>IndexLab — wkrótce</strong><p>Strona w przygotowaniu. Podaj hasło dostępu.</p><input type="password" autocomplete="current-password" placeholder="Hasło" required><button>Wejdź</button><p class="b" hidden>Nieprawidłowe hasło.</p></form>';
@@ -40,7 +42,7 @@
     inp.focus();
     f.addEventListener('submit', function (e) {
       e.preventDefault();
-      if (sha256(inp.value) === SKROT) { try { localStorage.setItem(KLUCZ, SKROT); } catch (er) {} st.remove(); d.remove(); }
+      if (sha256(inp.value) === SKROT) { try { localStorage.setItem(KLUCZ, SKROT); } catch (er) {} st.remove(); d.remove(); document.documentElement.classList.remove('brama-on'); }
       else { d.querySelector('.b').hidden = false; inp.value = ''; }
     });
   }
