@@ -215,7 +215,7 @@ const pokazPrzedmiot = (k) => {
 $('#tabs').onclick = (e) => { const b = e.target.closest('[data-s]'); if (b) pokazPrzedmiot(b.dataset.s); };
 
 // ---------- sesja dnia ----------
-const KROKI = [['--wos', '5 min', 'Rozgrzewka', '8 pytań ABCD z najsłabszego działu.'], ['--bio', '5 min', 'Powtórka fiszek', 'Te, które właśnie zaczynasz zapominać.'], ['--his', '5 min', '2 zadania z kluczem', 'Piszesz, porównujesz z kluczem, zaznaczasz punkty.'], ['--che', '3 min', '1 zadanie z oceną AI', 'Punkty, braki i wskazówka.'], ['--flame', 'na koniec', 'Podsumowanie', 'Zmiana prognozy wyniku i plan na jutro.']];
+const KROKI = [['--wos', 'codziennie', 'Powtórka fiszek', 'Algorytm podsuwa te, które właśnie zaczynasz zapominać.'], ['--bio', 'krok po kroku', 'Lekcja', 'Kolejny temat z Twojego planu, w dobrej kolejności.'], ['--his', 'z kluczem', 'Zadanie maturalne', 'Rozwiązujesz i porównujesz z kluczem odpowiedzi.'], ['--che', 'kiedy chcesz', 'Ocena AI', 'Przy zadaniach otwartych: punkty, braki i wskazówka.'], ['--flame', 'na bieżąco', 'Prognoza wyniku', 'Widzisz, jak Twój przewidywany wynik rośnie z każdym dniem.']];
 $('#steps').innerHTML = KROKI.map(([c, m, t, d]) => `<div class="st" style="--c:var(${c})"><em>${m}</em><b>${t}</b><p>${d}</p><span class="ln"></span></div>`).join('');
 
 // ---------- cennik ----------
