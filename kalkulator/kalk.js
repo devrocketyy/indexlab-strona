@@ -91,8 +91,10 @@ function porownaj(pusty){const box=$('#porownaj');const L=[];K.uczelnie.forEach(
     return `<div class="pk2"><button type="button" class="gw on" data-kid="${u.id}|${k.n}" aria-label="Usuń z porównania">★</button><small>${u.skrot}</small><b>${k.n}</b><div class="pw"><span class="v">${pusty?'—':fmt(r.pkt)}</span><span class="mut">/ ${MX}</span></div>
     ${pr&&!pusty?`<div class="pd ${d>=0?'ok':'bad'}">${d>=0?'+':''}${fmt(Math.round(d*10)/10)} pkt do progu ${pr[0]}</div>`:`<div class="pd mut">${pr?'próg '+pr[0]+': '+fmt(pr[1]):'brak progów w zestawieniu'}</div>`}
     <i class="pbar"><i style="width:${pusty?0:Math.min(100,r.pkt/MX*100)}%"></i>${pr?`<em style="left:${pr[1]/MX*100}%"></em>`:''}</i></div>`}).join('')}</div></div>`}
+// Przy wpisywaniu nie przeliczamy ~700 kierunków po każdym znaku — czekamy, aż palce się zatrzymają.
+let _rt=0;function renderPozniej(ms=220){clearTimeout(_rt);_rt=setTimeout(()=>{zapisz();render()},ms)}
 function render(){
-  const f=FILTR, lista=$('#wyniki');lista.innerHTML='';
+  const f=FILTR, lista=$('#wyniki');lista.innerHTML='';const frag=document.createDocumentFragment();
   const wiersze=[];
   const q=($('#szukaj').value||'').trim().toLowerCase();
   K.uczelnie.forEach(u=>{if(f!=='all'&&f!==u.id)return;u.kierunki.forEach(k=>{if(q&&!(k.n+' '+u.nazwa+' '+u.skrot).toLowerCase().includes(q))return;wiersze.push({u,k,r:licz(k)})})});
@@ -121,7 +123,8 @@ function render(){
         <p class="src">${u.akt}${k.s?`, s. ${k.s}`:''}${k.zal?` · <a href="${u.zalUrl?u.zalUrl.replace('{z}',k.zal):`https://rekrutacja-info.wum.edu.pl/sites/rekrutacja-info.wum.edu.pl/files/uchwala_senatu_42-2026_zalacznik_zalacznik_${k.zal}.pdf`}" target="_blank" rel="noopener">${u.zalUrl?'zasady tego kierunku':'zał. '+k.zal+' (ten kierunek)'}</a>`:''} · <a href="${u.zrodlo}" target="_blank" rel="noopener">${u.zrodloNazwa||'uchwała (PDF)'}</a>${k.url?` · <a href="${k.url}" target="_blank" rel="noopener">strona kierunku</a>`:''}${u.zrodlo2?` · <a href="${u.zrodlo2}" target="_blank" rel="noopener">zał. z przedmiotami</a>`:''}${u.uwaga?`<br>${u.uwaga}`:''}</p>
       </div>`;
     el.addEventListener('toggle',()=>{const z=el.querySelector('.zslot');if(el.open&&z&&!z.dataset.ok&&Object.keys(wyn).length){z.dataset.ok=1;const rr=licz(k);z.innerHTML=ile(k,u,rr)+zysk(k,u,rr)}});
-    lista.append(el);});
+    frag.append(el);});
+  lista.append(frag);
 }
 
 // pola wyników
@@ -139,7 +142,7 @@ function pola(){box.innerHTML='';dod.innerHTML='';
 dod.onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.w){wiecej=true;pola();return}wybrane.push(b.dataset.a);pola();const i=box.querySelector(`[data-k="${b.dataset.a}R"]`);i&&i.focus()};
 box.addEventListener('click',e=>{const b=e.target.closest('[data-u]');if(!b)return;const id=b.dataset.u;wybrane=wybrane.filter(x=>x!==id);delete wyn[id+'P'];delete wyn[id+'R'];zapisz();pola();render()});
 box.addEventListener('input',e=>{const k=e.target.dataset.k;if(!k)return;const v=num(e.target.value.replace(',','.'));
-  if(v==null)delete wyn[k];else wyn[k]=v;zapisz();render()});
+  if(v==null)delete wyn[k];else wyn[k]=v;renderPozniej()});
 $('#wyczysc').onclick=()=>{wyn={};wybrane=[...OBOW];try{localStorage.removeItem('ixl-kalk')}catch(e){}pola();render()};
 $('#przyklad').onclick=()=>{setTimeout(()=>$('#top').scrollIntoView({behavior:'smooth',block:'center'}),50);wyn={polP:78,matP:92,matR:74,angP:96,angR:88,bioR:81,chemR:76,fizR:62,infR:70,wosR:68,hisR:64};
   wybrane=[...OBOW,'bio','chem','fiz','inf','his','wos'];zapisz();pola();render()};
