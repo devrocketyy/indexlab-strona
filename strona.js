@@ -219,7 +219,7 @@ const KROKI = [['--wos', 'codziennie', 'Powtórka fiszek', 'Algorytm podsuwa te,
 $('#steps').innerHTML = KROKI.map(([c, m, t, d]) => `<div class="st" style="--c:var(${c})"><em>${m}</em><b>${t}</b><p>${d}</p><span class="ln"></span></div>`).join('');
 
 // ---------- cennik ----------
-const CENY = { mat: { 1: 179, 2: 289, 3: 369 }, mies: { 1: 35, 2: 55, 3: 70 } };
+const CENY = { mat: { 1: 129, 2: 199, 3: 249 }, mies: { 1: 35, 2: 55, 3: 70 } };
 const AI = { 1: [12, 1], 2: [18, 2], 3: [20, 3] };
 let okres = 'mat', wyb = new Set(['bio']);
 const cennik = () => {

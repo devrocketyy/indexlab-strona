@@ -61,10 +61,10 @@ function analiza(k,u,pkt,pusty){
 
 function stan(k,pkt){if(!k.progi)return '';const ys=k.progi.map(x=>x[1]),pw=ys.filter(v=>pkt>=v).length;return pw===ys.length?'ok':pw===0?'bad':'mid'}
 function podium(pusty){const ol=$('#top');ol.innerHTML='';$('#topPusty').hidden=!pusty;if(pusty)return;
-  const all=[];K.uczelnie.forEach(u=>u.kierunki.forEach(k=>{if(!k.progi)return;const r=licz(k);if(r.brak)return;const ost=k.progi[k.progi.length-1];all.push({u,k,d:r.pkt-ost[1],rel:(r.pkt-ost[1])/(k.max||u.max),st:stan(k,r.pkt)})}));
+  const all=[],U=K.uczelnie.find(u=>u.id===FILTR);$('.podium .pt').textContent=U?'Najlepsze dopasowania — '+U.skrot:'Twoje najlepsze dopasowania';(U?[U]:K.uczelnie).forEach(u=>u.kierunki.forEach(k=>{if(!k.progi)return;const r=licz(k);if(r.brak)return;const ost=k.progi[k.progi.length-1];all.push({u,k,d:r.pkt-ost[1],rel:(r.pkt-ost[1])/(k.max||u.max),st:stan(k,r.pkt)})}));
   all.sort((a,b)=>b.rel-a.rel).slice(0,3).forEach((x,i)=>{const li=document.createElement('li');
     li.innerHTML=`<span class="nr">${i+1}</span><span class="kn">${x.k.n}<small>${x.u.nazwa}</small></span><span class="kw ${x.st}">${x.d>=0?'+':''}${fmt(Math.round(x.d*10)/10)}<small>pkt do progu</small></span>`;ol.append(li)});
-  if(!all.length){$('#topPusty').hidden=false;$('#topPusty').textContent='Uzupełnij wyniki z przedmiotów wymaganych na kierunkach z progami (np. biologia i chemia rozszerzona).'}}
+  if(!all.length){$('#topPusty').hidden=false;$('#topPusty').textContent=U&&!U.kierunki.some(k=>k.progi)?'Dla '+U.skrot+' nie mamy jeszcze progów z poprzednich lat.':'Uzupełnij wyniki z przedmiotów wymaganych na kierunkach z progami (np. biologia i chemia rozszerzona).'}}
 
 function ile(k,u,r){if(!k.progi)return '';const cel=k.progi[k.progi.length-1][1],rok=k.progi[k.progi.length-1][0];if(r.pkt>=cel)return '';
   const ids=new Set();k.sk.forEach(c=>c.p.forEach(p=>ids.add(p.split(/[~:]/)[0])));const out=[];
