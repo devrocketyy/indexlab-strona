@@ -244,52 +244,21 @@ $('#cp').onclick = (e) => { const b = e.target.closest('[data-p]'); if (!b) retu
 $('#o-mat').onclick = () => { okres = 'mat'; cennik(); };
 $('#o-mies').onclick = () => { okres = 'mies'; cennik(); };
 
-// ---------- darmowe e-booki: dane (gotowy: true → można pobrać; plik ustawia funkcja „ebook”) ----------
-const EB_OLIMPIADY = [
+// ---------- e-book: spis olimpiad ----------
+const EB = [
   ['Biznes', ['Olimpiada Statystyczna', 'Olimpiada Przedsiębiorczości', 'Olimpiada Wiedzy o Finansach „Finansomania”', 'Olimpiada „Warto wiedzieć więcej o ubezpieczeniach społecznych”', 'Ogólnopolska Olimpiada Logistyczna']],
   ['Humanistyczne', ['Olimpiada Wiedzy o Mediach', 'Olimpiada Wiedzy o Bezpieczeństwie i Obronności', 'Ogólnopolska Olimpiada Wiedzy o Państwie i Prawie', 'Olimpiada Znajomości Afryki', 'Olimpiada Wiedzy o Prawach Człowieka']],
   ['Ścisłe', ['Olimpiada Wiedzy Technicznej (elektroenergetyka)', 'Olimpiada Sztucznej Inteligencji', 'Olimpiada Innowacji Technicznych w Elektronice i Mechatronice', 'Olimpiada „Elektromechatron”', 'Ogólnopolska Olimpiada Wiedzy Elektrycznej i Elektronicznej']],
   ['Medycyna i przyroda', ['Olimpiada Wiedzy Ekologicznej', 'Olimpiada Wiedzy o Żywieniu', 'Konkurs Chemiczny Politechniki Warszawskiej', 'Konkurs Wiedzy Neurobiologicznej Brain Bee', 'Olimpiada Ochrony Środowiska i Chemii Zrównoważonego Rozwoju']],
 ];
 const NASZE = { 'Olimpiada Wiedzy o Prawach Człowieka': 'Kurs IndexLab', 'Olimpiada Znajomości Afryki': 'Kurs wkrótce' };
-const EB_MOTYWY = [
-  ['Los i cierpienie', ['Bunt', 'Miłość', 'Cierpienie', 'Śmierć', 'Wina i kara']],
-  ['Wspólnota', ['Ojczyzna i patriotyzm', 'Rodzina', 'Samotność', 'Władza', 'Wojna']],
-  ['Człowiek', ['Przemiana bohatera', 'Szaleństwo', 'Przemijanie', 'Człowiek wobec Boga', 'Wolność i zniewolenie']],
-  ['Wartości', ['Praca', 'Dom', 'Natura', 'Poświęcenie', 'Wybory moralne']],
-];
-const EBOOKI = [
-  { id: 'olimpiady', tytul: '20 najlepszych olimpiad 2026/2027', opis: 'Uprawnienia na 31 uczelniach, kalendarz etapów i ocena trudności każdej olimpiady.', okladka: 'img/ebook-okladka.webp', gotowy: true,
-    kicker: 'Darmowy e-book · edycja 2026/2027', h2: '20 najlepszych olimpiad, które otwierają drzwi na studia',
-    sub: 'Przewodnik po olimpiadach interdyscyplinarnych i tematycznych: uprawnienia na 31 uczelniach, typowy kalendarz etapów, ocena trudności i linki do oficjalnych stron.',
-    fakty: [['20', 'olimpiad i konkursów'], ['31', 'uczelni przeanalizowanych'], ['4', 'grupy tematyczne'], ['1<i>–</i>5', 'ocena dostępności']],
-    grupy: EB_OLIMPIADY, nota: 'PDF · stan danych: grudzień 2026' },
-  { id: 'motywy', tytul: 'Motywy literackie w pigułce', opis: '20 motywów ze scenami z lektur, kontekstami i tezami. Zgodnie z zasadami CKE.', okladka: 'img/ebook-motywy-okladka.webp', gotowy: true, nowy: true,
-    kicker: 'Darmowy e-book · matura z polskiego', h2: 'Motywy literackie w pigułce: argumenty na wypracowanie i ustny',
-    sub: 'Dwadzieścia motywów z konkretnymi scenami z lektur obowiązkowych, kontekstami i przykładowymi tezami. Przy każdej lekturze status według informatora CKE, a na końcu plan nauki na cztery tygodnie.',
-    fakty: [['20', 'motywów literackich'], ['33', 'lektury i utwory'], ['80', 'kontekstów'], ['55', 'stron PDF']],
-    grupy: EB_MOTYWY, nota: 'PDF, 55 stron · zgodnie z informatorem CKE od 2024/2025' },
-  { id: 'polski-jawne', tytul: 'Pytania jawne z polskiego', okl: 'Pytania jawne<br>Matura z polskiego', opis: 'Opracowania pytań jawnych do egzaminu ustnego: teza, argumenty, konteksty.', gotowy: false },
-  { id: 'epoki', tytul: 'Epoki literackie w pigułce', okl: 'Epoki<br>literackie', opis: 'Od antyku po współczesność: daty, idee, twórcy i dzieła na jednej osi czasu.', gotowy: false },
-];
-let eb = EBOOKI[0], eg = 0;
+let eg = 0;
 const ebook = () => {
-  $('#etabs').innerHTML = eb.grupy.map(([g], j) => `<button role="tab" aria-selected="${j === eg}" data-g="${j}">${g}</button>`).join('');
-  $('#elist').innerHTML = eb.grupy[eg][1].map((o, j) => `<li><em>${String(eg * 5 + j + 1).padStart(2, '0')}</em><span>${esc(o)}</span>${NASZE[o] ? `<a class="my" href="#kursy">${NASZE[o]}</a>` : '<span></span>'}</li>`).join('');
-};
-const pokazEbook = (id) => {
-  eb = EBOOKI.find((e) => e.id === id && e.gotowy) || EBOOKI[0]; eg = 0;
-  const img = $('#e-okl'); img.src = eb.okladka; img.alt = `Okładka e-booka „${eb.tytul}”`;
-  $('#e-kick').textContent = eb.kicker; $('#e-tyt').textContent = eb.h2; $('#e-sub').textContent = eb.sub;
-  $('#e-fakty').innerHTML = eb.fakty.map(([b, t]) => `<div><b${b.includes('<i>') ? ' class="ocena"' : ''}>${b}</b><span>${t}</span></div>`).join('');
-  $('#e-nota').textContent = eb.nota;
-  if ($('#e-ebook')) $('#e-ebook').value = eb.id;
-  document.querySelectorAll('.ek').forEach((k) => k.classList.toggle('wyb', k.dataset.id === eb.id));
-  const kw = document.querySelector('.ek.wyb'), kr = $('#ekar'); if (kw && kr) kr.scrollTo({ left: kw.offsetLeft - kr.firstElementChild.offsetLeft, behavior: 'smooth' });
-  ebook();
+  $('#etabs').innerHTML = EB.map(([g], j) => `<button role="tab" aria-selected="${j === eg}" data-g="${j}">${g}</button>`).join('');
+  $('#elist').innerHTML = EB[eg][1].map((o, j) => `<li><em>${String(eg * 5 + j + 1).padStart(2, '0')}</em><span>${esc(o)}</span>${NASZE[o] ? `<a class="my" href="#kursy">${NASZE[o]}</a>` : '<span></span>'}</li>`).join('');
 };
 $('#etabs').onclick = (e) => { const b = e.target.closest('[data-g]'); if (b) { eg = +b.dataset.g; ebook(); } };
-$('#etabs').onkeydown = (e) => { if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') { const n = eb.grupy.length; eg = (eg + (e.key === 'ArrowRight' ? 1 : n - 1)) % n; ebook(); $('#etabs').children[eg].focus(); } };
+$('#etabs').onkeydown = (e) => { if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') { eg = (eg + (e.key === 'ArrowRight' ? 1 : 3)) % 4; ebook(); $('#etabs').children[eg].focus(); } };
 
 // ---------- e-book na maila (funkcja Supabase „ebook”) ----------
 const SUPABASE = 'https://fepprnkhuotbeyuqpqid.supabase.co';
@@ -305,7 +274,7 @@ if (ef) ef.addEventListener('submit', async (e) => {
     const r = await fetch(`${SUPABASE}/functions/v1/ebook`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json', apikey: KLUCZ_PUBLICZNY },
-      body: JSON.stringify({ email, ebook: $('#e-ebook')?.value || 'olimpiady', zgoda: $('#e-zgoda').checked, www: $('#e-www').value }),
+      body: JSON.stringify({ email, zgoda: $('#e-zgoda').checked, www: $('#e-www').value }),
     });
     const d = await r.json().catch(() => ({}));
     if (!r.ok || !d.ok) throw new Error(d.error || 'Nie udało się wysłać e-booka. Spróbuj za chwilę.');
@@ -317,25 +286,6 @@ if (ef) ef.addEventListener('submit', async (e) => {
   } finally { btn.disabled = false; }
 });
 
-// ---------- karuzela e-booków ----------
-const GW_OKL = '<svg viewBox="0 0 100 100" aria-hidden="true"><path d="M50 2Q55 45 98 50Q55 55 50 98Q45 55 2 50Q45 45 50 2Z" fill="none" stroke="currentColor" stroke-width="1"/></svg>';
-const kar = $('#ekar'), ebWyb = $('#e-ebook');
-if (kar) {
-  kar.innerHTML = EBOOKI.map((e) => `<li class="ek${e.gotowy ? '' : ' wk-k'}" data-id="${e.id}">${e.nowy ? '<span class="nowe">Nowość</span>' : ''}<div class="okl">${e.okladka ? `<img src="${e.okladka}" width="707" height="1000" alt="Okładka e-booka „${esc(e.tytul)}”" loading="lazy">` : `${GW_OKL}<b>${e.okl}</b><i></i><small>INDEXLAB</small>`}</div><h4>${esc(e.tytul)}</h4><p>${esc(e.opis)}</p>${e.gotowy ? `<button type="button" class="btn" data-eb="${e.id}"><span class="t-wyb">Wybrany ✓</span><span class="t-pob">Pobierz za darmo <span class="str">→</span></span></button>` : '<span class="wk">Wkrótce</span>'}</li>`).join('');
-  ebWyb.innerHTML = EBOOKI.filter((e) => e.gotowy).map((e) => `<option value="${e.id}">${esc(e.tytul)}</option>`).join('');
-  kar.onclick = (ev) => { const b = ev.target.closest('[data-eb]'); if (!b) return; pokazEbook(b.dataset.eb); $('#eb-szcz').scrollIntoView({ behavior: 'smooth', block: 'start' }); setTimeout(() => $('#e-mail').focus({ preventScroll: true }), 700); };
-  ebWyb.onchange = () => pokazEbook(ebWyb.value);
-  const krok = () => kar.querySelector('.ek').offsetWidth + 16;
-  $('#ekar-l').onclick = () => kar.scrollBy({ left: -krok(), behavior: 'smooth' });
-  $('#ekar-p').onclick = () => kar.scrollBy({ left: krok(), behavior: 'smooth' });
-  // powolne automatyczne przesuwanie: co 5 s o jedną kartę, stop przy najechaniu/dotyku/fokusie i przy „ogranicz ruch”
-  let stop = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const pauza = () => { stop = true; };
-  ['pointerenter', 'touchstart', 'focusin'].forEach((t) => kar.addEventListener(t, pauza, { passive: true }));
-  kar.addEventListener('pointerleave', () => { stop = false; });
-  setInterval(() => { if (stop || document.hidden || kar.scrollWidth <= kar.clientWidth + 4) return; const k = kar.scrollLeft + kar.clientWidth >= kar.scrollWidth - 4; kar.scrollTo({ left: k ? 0 : kar.scrollLeft + krok(), behavior: 'smooth' }); }, 5000);
-}
-
 // ---------- start ----------
-setAcc(cur); rysujWybor(); karta(); pokazPrzedmiot('bio'); cennik(); pokazEbook('olimpiady');
+setAcc(cur); rysujWybor(); karta(); pokazPrzedmiot('bio'); cennik(); ebook();
 }
