@@ -9,7 +9,7 @@ try{const h=location.hash.match(/^#w=([\w.,:-]+)/);if(h){wyn={};h[1].split(',').
 const num=v=>{const x=parseFloat(v);return isFinite(x)?Math.max(0,Math.min(100,x)):null};
 
 function wartosc(t,p){let mP=.6,wp,wr;let rp;if(p.includes(':')){[p,wp,wr,rp]=p.split(':');t='W'}else if(p.includes('~')){[p,mP]=p.split('~');mP=+mP;t='PRx'}
-  const P=wyn[p+'P'],R=wyn[p+'R'];if(t==='W'){if(+wp===0&&R==null)return null;if(P==null&&R==null)return null;if(rp==='s')return (P??0)*wp+(R??0)*wr;if(rp)return R!=null?R*wr:(P??0)*wp;return Math.max((P??0)*wp,(R??0)*wr)}
+  const P=wyn[p+'P'],R=wyn[p+'R'];if(t==='W'){if(+wp===0&&R==null)return null;if(P==null&&R==null)return null;if(rp==='a')return Math.max(P!=null?(P+ +wp)/2:0,R!=null?(R+ +wr)/2:0);if(rp==='s')return (P??0)*wp+(R??0)*wr;if(rp)return R!=null?R*wr:(P??0)*wp;return Math.max((P??0)*wp,(R??0)*wr)}
   const a=P??0,b=R??0;if(P==null&&R==null)return null;
   if(t==='P')return P;if(t==='R')return R;
   if(t==='PR')return Math.max(a*.6,b);if(t==='PRx')return Math.max(a*mP,b);if(t==='PR1')return Math.max(a,b);
@@ -114,7 +114,7 @@ function render(){
       <span class="pk"><b>${pusty?'—':fmt(r.pkt)}</b><small>/ ${MX}</small>${!pusty&&r.brak?'<em class="nie">brakuje przedmiotu</em>':''}${!pusty&&!r.brak&&k.progi?(()=>{const pp=k.progi[k.progi.length-1],d=Math.round((r.pkt-pp[1])*10)/10;return `<em class="zp ${d>=0?'ok':'bad'}">${d>=0?'+'+fmt(d)+' nad progiem':fmt(d)+' do progu'} ${pp[0]}</em>`})():''}</span>
       <span class="bar"><i class="${r.brak?'sz':stan(k,r.pkt)}" style="width:${pusty?0:pct}%"></i>${k.progi?`<em class="pp" style="left:${k.progi[k.progi.length-1][1]/MX*100}%" title="próg ${k.progi[k.progi.length-1][0]}"></em>`:''}${k.prog!=null?`<em style="left:${k.prog/MX*100}%" title="minimum z uchwały"></em>`:''}</span></summary>
       <div class="det">
-        <table>${r.wyb.map(x=>`<tr><td>${x.p?NAZWA[x.p]:'<span class="mut">brak wyniku — '+x.s.p.map(p=>NAZWA[p]).join(', ')+'</span>'}</td><td class="mut">${x.uw?(x.uw[2]==='s'?'P×'+x.uw[0].replace('.',',')+' + R×'+x.uw[1].replace('.',','):x.uw[2]==='r'?'R×'+x.uw[1].replace('.',',')+' (bez R: P×'+x.uw[0].replace('.',',')+')':(+x.uw[0]?'P×'+x.uw[0].replace('.',',')+' lub ':'')+'R×'+x.uw[1].replace('.',',')):x.m?'P×'+String(x.m).replace('.',',')+' lub R':TRYB[x.s.t]}</td><td>${x.uw?'':`× ${fmt(x.s.w)}${k.suma==='procent'?'%':''}`}</td><td><b>${fmt(Math.round(x.v*100)/100)}</b></td></tr>`).join('')}</table>
+        <table>${r.wyb.map(x=>`<tr><td>${x.p?NAZWA[x.p]:'<span class="mut">brak wyniku — '+x.s.p.map(p=>NAZWA[p]).join(', ')+'</span>'}</td><td class="mut">${x.uw?(x.uw[2]==='a'?'(P+'+x.uw[0]+')/2 lub (R+'+x.uw[1]+')/2':x.uw[2]==='s'?'P×'+x.uw[0].replace('.',',')+' + R×'+x.uw[1].replace('.',','):x.uw[2]==='r'?'R×'+x.uw[1].replace('.',',')+' (bez R: P×'+x.uw[0].replace('.',',')+')':(+x.uw[0]?'P×'+x.uw[0].replace('.',',')+' lub ':'')+'R×'+x.uw[1].replace('.',',')):x.m?'P×'+String(x.m).replace('.',',')+' lub R':TRYB[x.s.t]}</td><td>${x.uw?'':`× ${fmt(x.s.w)}${k.suma==='procent'?'%':''}`}</td><td><b>${fmt(Math.round(x.v*100)/100)}</b></td></tr>`).join('')}</table>
         ${k.prog!=null?`<p class="${ok?'ok':'bad'}">${ok?'✓':'✗'} Minimum z uchwały: ${k.prog} pkt${ok?' — spełnione':''}. To nie jest próg przyjęcia z listy rankingowej.</p>`:''}
         ${r.wym.length?`<p class="bad">✗ Wymagane minimum: ${r.wym.map(([p,m])=>NAZWA[p]+' rozsz. '+m+'%').join(', ')}.</p>`:''}
         ${r.brak?`<p class="mut">Brakuje ${r.brak} ${r.brak>1?'przedmiotów':'przedmiotu'} — wpisz wynik, żeby wynik był pełny.</p>`:''}
