@@ -251,7 +251,7 @@ const EB = [
   ['Ścisłe', ['Olimpiada Wiedzy Technicznej (elektroenergetyka)', 'Olimpiada Sztucznej Inteligencji', 'Olimpiada Innowacji Technicznych w Elektronice i Mechatronice', 'Olimpiada „Elektromechatron”', 'Ogólnopolska Olimpiada Wiedzy Elektrycznej i Elektronicznej']],
   ['Medycyna i przyroda', ['Olimpiada Wiedzy Ekologicznej', 'Olimpiada Wiedzy o Żywieniu', 'Konkurs Chemiczny Politechniki Warszawskiej', 'Konkurs Wiedzy Neurobiologicznej Brain Bee', 'Olimpiada Ochrony Środowiska i Chemii Zrównoważonego Rozwoju']],
 ];
-const NASZE = { 'Olimpiada Wiedzy o Prawach Człowieka': 'Kurs IndexLab', 'Olimpiada Znajomości Afryki': 'Kurs wkrótce' };
+const NASZE = { 'Olimpiada Wiedzy o Prawach Człowieka': 'Kurs IndexLab', 'Olimpiada Znajomości Afryki': 'Kurs IndexLab', 'Olimpiada Wiedzy Ekologicznej': 'Kurs IndexLab', 'Olimpiada Wiedzy o Państwie i Prawie': 'Kurs wkrótce', 'Ogólnopolska Olimpiada Wiedzy o Państwie i Prawie': 'Kurs wkrótce', 'Olimpiada Przedsiębiorczości': 'Kurs wkrótce', 'Ogólnopolska Olimpiada Logistyczna': 'Kurs wkrótce', 'Olimpiada Wiedzy Technicznej (elektroenergetyka)': 'Kurs wkrótce' };
 let eg = 0;
 const ebook = () => {
   $('#etabs').innerHTML = EB.map(([g], j) => `<button role="tab" aria-selected="${j === eg}" data-g="${j}">${g}</button>`).join('');
