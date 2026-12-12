@@ -6,7 +6,7 @@
    progi: [rok rekrutacji, próg (wynik ostatniej przyjętej osoby), kandydaci, miejsca] — z oficjalnych zestawień uczelni.
    suma: 'suma' = Σ waga·wynik; 'srednia' = Σ waga·wynik / Σ wag (0–100); 'procent' = Σ waga%·wynik / 100. */
 window.KALK = {
-  stan: '5 grudnia 2026',
+  stan: '12 grudnia 2026',
   przedmioty: [
     ['pol','Język polski'],['mat','Matematyka'],['ang','Język angielski'],['obcy2','Drugi język obcy'],
     ['bio','Biologia'],['chem','Chemia'],['fiz','Fizyka'],['inf','Informatyka'],
@@ -2098,6 +2098,41 @@ window.KALK = {
       {n:'Transport', suma:'suma', rozne:false, url:'https://umg.edu.pl/kryteria-rekrutacji-na-studia-i-stopnia', sk:[{w:1,t:'W',p:['mat:0.2:0:s']},{w:1,t:'W',p:['ang:0.15:0:s','obcy2:0.15:0:s']},{w:1,t:'W',p:['mat:0:0.4:s','fiz:0:0.4:s','chem:0:0.4:s','geo:0:0.4:s','bio:0:0.4:s','inf:0:0.4:s']},{w:1,t:'W',p:['ang:0:0.25:s','obcy2:0:0.25:s']}]},
       {n:'Zarządzanie', suma:'suma', rozne:false, url:'https://umg.edu.pl/kryteria-rekrutacji-na-studia-i-stopnia', sk:[{w:1,t:'W',p:['mat:0.2:0:s']},{w:1,t:'W',p:['ang:0.15:0:s','obcy2:0.15:0:s']},{w:1,t:'W',p:['mat:0:0.4:s','fiz:0:0.4:s','chem:0:0.4:s','geo:0:0.4:s','bio:0:0.4:s','inf:0:0.4:s']},{w:1,t:'W',p:['ang:0:0.25:s','obcy2:0:0.25:s']}]}
     ]},
+  { id:'gumed', nazwa:'Gdański Uniwersytet Medyczny', skrot:'GUMed',
+    zrodlo:'https://rekrutacja.gumed.edu.pl/attachment/attachment/115887/tj_Uchwaly_rekrutacyjnej_rok_akademicki_2026_2027.pdf', zrodloNazwa:'uchwała rekrutacyjna GUMed (tekst jednolity)',
+    akt:'Uchwała rekrutacyjna Senatu GUMed na rok akademicki 2026/2027, tekst jednolity (uchwała na 2027/2028 nie jest jeszcze dostępna)', skala:'punkty', max:200,
+    progiZrodlo:'https://rekrutacja.gumed.edu.pl/87825.html',
+    uwaga:'UWAGA: zasady z rekrutacji 2026/2027 — sprawdź je w uchwale na 2027/2028, gdy GUMed ją opublikuje. Przedmiot na poziomie rozszerzonym: 1% = 1 pkt, podstawowym: 1% = 0,6 pkt. Na lekarskim, lekarsko-dentystycznym, farmacji i analityce liczą się tylko rozszerzenia i trzeba mieć co najmniej 50% maksymalnej liczby punktów. Na farmacji i analityce pierwszy przedmiot to biologia albo chemia. Język obcy może być najwyżej jednym z przedmiotów. Nie liczymy 20 pkt za ratownika WOPR (fizjoterapia, ratownictwo). Progi to studia stacjonarne, wynik ostatniej przyjętej osoby (GUMed podaje liczbę kandydatów na miejsce, nie liczbę kandydatów). Biotechnologię prowadzi UG.',
+    kierunki:[
+      {n:'Kierunek lekarski', max:200, suma:'suma', rozne:true, url:'https://rekrutacja.gumed.edu.pl/attachment/attachment/115887/tj_Uchwaly_rekrutacyjnej_rok_akademicki_2026_2027.pdf', sk:[{w:1,t:'R',p:['bio']},{w:1,t:'R',p:['chem','fiz','mat']}],
+        progi:[[2022,163,null,null],[2023,171,null,null],[2024,158,null,null],[2025,161,null,null],[2026,168,null,null]]},
+      {n:'Kierunek lekarsko-dentystyczny', max:200, suma:'suma', rozne:true, url:'https://rekrutacja.gumed.edu.pl/attachment/attachment/115887/tj_Uchwaly_rekrutacyjnej_rok_akademicki_2026_2027.pdf', sk:[{w:1,t:'R',p:['bio']},{w:1,t:'R',p:['chem','fiz','mat']}],
+        progi:[[2022,161,null,null],[2023,172,null,null],[2024,161,null,null],[2025,161,null,null],[2026,171,null,null]]},
+      {n:'Farmacja', max:200, suma:'suma', rozne:true, url:'https://rekrutacja.gumed.edu.pl/attachment/attachment/115887/tj_Uchwaly_rekrutacyjnej_rok_akademicki_2026_2027.pdf', sk:[{w:1,t:'R',p:['bio','chem']},{w:1,t:'R',p:['chem','bio','fiz','mat']}],
+        progi:[[2022,60,null,null],[2023,60,null,null],[2024,60,null,null],[2025,60,null,null],[2026,96,null,null]]},
+      {n:'Analityka medyczna', max:200, suma:'suma', rozne:true, url:'https://rekrutacja.gumed.edu.pl/attachment/attachment/115887/tj_Uchwaly_rekrutacyjnej_rok_akademicki_2026_2027.pdf', sk:[{w:1,t:'R',p:['bio','chem']},{w:1,t:'R',p:['chem','bio','fiz','mat']}],
+        progi:[[2022,65,null,null],[2023,60,null,null],[2024,82,null,null],[2025,98,null,null],[2026,130,null,null]]},
+      {n:'Psychologia zdrowia', max:300, suma:'suma', rozne:true, url:'https://rekrutacja.gumed.edu.pl/attachment/attachment/115887/tj_Uchwaly_rekrutacyjnej_rok_akademicki_2026_2027.pdf', sk:[{w:1,t:'PR',p:['pol']},{w:1,t:'PR',p:['ang','obcy2','bio','chem','filoz','fiz','geo','his','mat']},{w:1,t:'PR',p:['bio','chem','filoz','fiz','geo','his','mat']}],
+        progi:[[2022,247,null,null],[2023,239.2,null,null],[2024,206,null,null],[2025,221.8,null,null],[2026,221,null,null]]},
+      {n:'Fizjoterapia', max:200, suma:'suma', rozne:true, url:'https://rekrutacja.gumed.edu.pl/attachment/attachment/115887/tj_Uchwaly_rekrutacyjnej_rok_akademicki_2026_2027.pdf', sk:[{w:1,t:'PR',p:['bio']},{w:1,t:'PR',p:['chem','fiz','inf','mat','ang','obcy2']}],
+        progi:[[2022,161,null,null],[2023,153,null,null],[2024,146,null,null],[2025,157.2,null,null],[2026,166,null,null]]},
+      {n:'Pielęgniarstwo', max:200, suma:'suma', rozne:true, url:'https://rekrutacja.gumed.edu.pl/attachment/attachment/115887/tj_Uchwaly_rekrutacyjnej_rok_akademicki_2026_2027.pdf', sk:[{w:1,t:'PR',p:['bio']},{w:1,t:'PR',p:['chem','fiz','mat']}],
+        progi:[[2022,86,null,null],[2023,105,null,null],[2024,74.8,null,null],[2025,103.4,null,null],[2026,115.6,null,null]]},
+      {n:'Położnictwo', max:200, suma:'suma', rozne:true, url:'https://rekrutacja.gumed.edu.pl/attachment/attachment/115887/tj_Uchwaly_rekrutacyjnej_rok_akademicki_2026_2027.pdf', sk:[{w:1,t:'PR',p:['bio']},{w:1,t:'PR',p:['chem','fiz','mat']}],
+        progi:[[2022,113,null,null],[2023,117,null,null],[2024,60.8,null,null],[2025,92.6,null,null],[2026,100.6,null,null]]},
+      {n:'Ratownictwo medyczne', max:200, suma:'suma', rozne:true, url:'https://rekrutacja.gumed.edu.pl/attachment/attachment/115887/tj_Uchwaly_rekrutacyjnej_rok_akademicki_2026_2027.pdf', sk:[{w:1,t:'PR',p:['bio']},{w:1,t:'PR',p:['chem','fiz','mat']}],
+        progi:[[2022,87,null,null],[2023,105,null,null],[2024,85.6,null,null],[2025,104.6,null,null],[2026,108.4,null,null]]},
+      {n:'Techniki dentystyczne', max:200, suma:'suma', rozne:true, url:'https://rekrutacja.gumed.edu.pl/attachment/attachment/115887/tj_Uchwaly_rekrutacyjnej_rok_akademicki_2026_2027.pdf', sk:[{w:1,t:'PR',p:['bio']},{w:1,t:'PR',p:['chem','fiz','mat']}],
+        progi:[[2022,143,null,null],[2023,148,null,null],[2024,109.6,null,null],[2025,102.2,null,null],[2026,109.6,null,null]]},
+      {n:'Elektroradiologia', max:200, suma:'suma', rozne:true, url:'https://rekrutacja.gumed.edu.pl/attachment/attachment/115887/tj_Uchwaly_rekrutacyjnej_rok_akademicki_2026_2027.pdf', sk:[{w:1,t:'PR',p:['bio','chem','fiz','inf','mat','ang','obcy2']},{w:1,t:'PR',p:['bio','chem','fiz','inf','mat']}],
+        progi:[[2022,140,null,null],[2023,126.2,null,null],[2024,115.8,null,null],[2025,127.6,null,null],[2026,151,null,null]]},
+      {n:'Dietetyka', max:200, suma:'suma', rozne:true, url:'https://rekrutacja.gumed.edu.pl/attachment/attachment/115887/tj_Uchwaly_rekrutacyjnej_rok_akademicki_2026_2027.pdf', sk:[{w:1,t:'PR',p:['bio','chem','fiz','inf','mat','ang','obcy2']},{w:1,t:'PR',p:['bio','chem','fiz','inf','mat']}],
+        progi:[[2022,136,null,null],[2023,161,null,null],[2024,119,null,null],[2025,134.6,null,null],[2026,138.6,null,null]]},
+      {n:'Zdrowie publiczne – zarządzanie w systemie zdrowia', max:200, suma:'suma', rozne:true, url:'https://rekrutacja.gumed.edu.pl/attachment/attachment/115887/tj_Uchwaly_rekrutacyjnej_rok_akademicki_2026_2027.pdf', sk:[{w:1,t:'PR',p:['bio','chem','fiz','inf','mat','geo','wos','ang','obcy2']},{w:1,t:'PR',p:['bio','chem','fiz','inf','mat','geo','wos']}],
+        progi:[[2022,75,null,null],[2023,109.8,null,null],[2024,63,null,null],[2025,105,null,null],[2026,133,null,null]]},
+      {n:'Zdrowie środowiskowe', max:200, suma:'suma', rozne:true, url:'https://rekrutacja.gumed.edu.pl/attachment/attachment/115887/tj_Uchwaly_rekrutacyjnej_rok_akademicki_2026_2027.pdf', sk:[{w:1,t:'PR',p:['bio','chem','fiz','inf','mat','geo','wos','ang','obcy2']},{w:1,t:'PR',p:['bio','chem','fiz','inf','mat','geo','wos']}],
+        progi:[[2022,116,null,null],[2023,74,null,null],[2024,60.6,null,null],[2025,67,null,null],[2026,100,null,null]]}
+    ]},
   ],
-  wkrotce: ['Gdański Uniwersytet Medyczny']
+  wkrotce: []
 };
