@@ -105,6 +105,8 @@ const Q = [
   { p: 'WOS', q: 'Kto zarządza wybory do Sejmu?', o: ['Marszałek Sejmu', 'Prezydent RP', 'Państwowa Komisja Wyborcza', 'Prezes Rady Ministrów'], r: 1, e: 'Wybory do Sejmu zarządza prezydent. PKW je przeprowadza, ale ich nie zarządza. To częsta pułapka.' },
   { p: 'Biologia', q: 'W którym organellum zachodzi fotosynteza?', o: ['W mitochondrium', 'W chloroplaście', 'W rybosomie', 'W wakuoli'], r: 1, e: 'W chloroplastach: faza zależna od światła w tylakoidach, cykl Calvina w stromie.' },
   { p: 'Chemia', q: 'Jakie pH ma roztwór, w którym [OH⁻] = 10⁻⁴ mol/dm³ (25°C)?', o: ['4', '7', '10', '14'], r: 2, e: 'pOH = 4, więc pH = 14 − 4 = 10. Roztwór jest zasadowy.' },
+  { p: 'Historia', q: 'Który dokument z 1791 r. nazywany jest pierwszą w Europie nowoczesną konstytucją spisaną?', o: ['Konstytucja 3 maja', 'Artykuły henrykowskie', 'Konstytucja marcowa', 'Konstytucja kwietniowa'], r: 0, e: 'Konstytucja 3 maja uchwalona przez Sejm Czteroletni. Artykuły henrykowskie (1573) to umowa z królem elekcyjnym, a nie konstytucja.' },
+  { p: 'Geografia', q: 'Co jest główną przyczyną występowania pór roku na Ziemi?', o: ['Zmienna odległość Ziemi od Słońca', 'Nachylenie osi ziemskiej do płaszczyzny orbity', 'Ruch obrotowy Ziemi', 'Zmiany aktywności Słońca'], r: 1, e: 'Oś Ziemi jest nachylona do płaszczyzny orbity, więc w ciągu roku zmienia się kąt padania promieni i długość dnia. Odległość od Słońca ma tu niewielkie znaczenie: najbliżej Słońca Ziemia jest w styczniu.' },
 ];
 let qi = 0, wynik = [];
 const quiz = () => {
@@ -112,7 +114,7 @@ const quiz = () => {
   const el = $('#quiz');
   if (qi >= Q.length) {
     const ok = wynik.filter(Boolean).length;
-    el.innerHTML = `<div class="qh"><span>Wynik</span><span class="dots">${dots}</span></div><p class="qq">${ok}/3 poprawnie. ${ok === 3 ? 'Świetnie.' : 'W aplikacji pytania, które Ci nie wyszły, wrócą w powtórce.'}</p><p>W aplikacji takich pytań jest ponad 7000, każde z wyjaśnieniem.</p><div class="qf"><button class="btn" id="qr">Spróbuj jeszcze raz</button><a class="btn pri" href="${APP}">Ćwicz dalej za darmo <span class="str">→</span></a></div>`;
+    el.innerHTML = `<div class="qh"><span>Wynik</span><span class="dots">${dots}</span></div><p class="qq">${ok}/${Q.length} poprawnie. ${ok === Q.length ? 'Świetnie.' : 'W aplikacji pytania, które Ci nie wyszły, wrócą w powtórce.'}</p><p>W aplikacji takich pytań jest ponad 7000, każde z wyjaśnieniem.</p><div class="qf"><button class="btn" id="qr">Spróbuj jeszcze raz</button><a class="btn pri" href="${APP}">Ćwicz dalej za darmo <span class="str">→</span></a></div>`;
     $('#qr').onclick = () => { qi = 0; wynik = []; quiz(); };
     return;
   }
@@ -233,10 +235,12 @@ const cennik = () => {
   const all = $('#all'); if (all) all.onclick = () => { wyb = new Set(KEYS); cennik(); };
   if (!n) { $('#sum').innerHTML = `${GW.replace('gwiazda', 'gw')}<p class="nm" style="font-size:24px">Zaznacz przynajmniej jeden przedmiot</p>`; return; }
   const cena = CENY[okres][t];
-  const mies = Math.max(1, Math.round((new Date('2027-05-31') - new Date()) / (30.4 * 864e5)));
+  const dni = Math.max(1, Math.ceil((new Date('2027-05-31') - new Date()) / 864e5));
+  const mies = Math.max(1, Math.round(dni / 30.4));
+  const zlDzien = (x) => x.toFixed(2).replace('.', ',');
   const nazwy = t === 3 ? 'Wszystkie przedmioty' : [...wyb].map((k) => S[k].n).join(' + ');
   $('#sum').innerHTML = `${GW.replace('gwiazda', 'gw')}<span class="nm">${esc(nazwy)}</span><div class="big">${cena} zł <small>${okres === 'mat' ? 'jednorazowo' : '/ miesiąc'}</small></div>
-    <span class="per">${okres === 'mat' ? `Dostęp do 31 maja 2027 r., czyli około ${Math.round(cena / mies)} zł za miesiąc nauki. Bez odnawiania.` : 'Odnawia się co miesiąc. Anulujesz jednym kliknięciem.'}</span>
+    <span class="per">${okres === 'mat' ? `Dostęp do 31 maja 2027 r., czyli około ${zlDzien(cena / dni)} zł dziennie (${Math.round(cena / mies)} zł za miesiąc nauki). Bez odnawiania.` : `Około ${zlDzien(cena / 30)} zł dziennie. Odnawia się co miesiąc. Anulujesz jednym kliknięciem.`}</span>
     <ul><li>${AI[t][0]} ocen AI tygodniowo</li><li>${AI[t][1]} ${AI[t][1] === 1 ? 'próbna matura' : 'próbne matury'} AI w miesiącu</li><li>Cały materiał ${t === 3 ? 'wszystkich przedmiotów' : n === 1 ? 'przedmiotu' : 'wybranych przedmiotów'}</li></ul>
     <a class="btn" href="${APP}#/plany">Kup dostęp <span class="str">→</span></a>`;
 };
