@@ -199,3 +199,5 @@ button.usun:hover{background:var(--card);color:var(--bad)}
 .udk{margin:10px 0 4px;min-height:36px;font-size:14px}
 .rown{margin-top:10px;font-size:15px}
 .dalej{display:block;width:100%;margin:8px 0 16px;min-height:46px;font-size:15px}
+
+.pole.zaw{flex-wrap:wrap}.pole.zaw .zawp{flex-basis:100%;grid-column:1/-1;color:var(--mut);font-size:12.5px;line-height:1.4;margin-top:2px}
