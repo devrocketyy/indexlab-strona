@@ -198,3 +198,4 @@ button.usun:hover{background:var(--card);color:var(--bad)}
 .stare{font-style:normal;font-size:11px;font-weight:700;background:#fff3bf;color:#7a5a00;border-radius:999px;padding:1px 8px;margin-left:6px;white-space:nowrap}
 .udk{margin:10px 0 4px;min-height:36px;font-size:14px}
 .rown{margin-top:10px;font-size:15px}
+.dalej{display:block;width:100%;margin:8px 0 16px;min-height:46px;font-size:15px}

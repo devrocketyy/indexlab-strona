@@ -3,7 +3,7 @@
 const K=window.KALK, $=s=>document.querySelector(s);
 const NAZWA=Object.fromEntries(K.przedmioty);
 const KOL={bio:'var(--bio)',chem:'var(--che)',his:'var(--his)',wos:'var(--wos)',geo:'var(--geo)',mat:'#3b5bdb',biz:'#2b8a3e',hsz:'#d6336c',hmu:'#ae3ec9',gre:'#495057',pol:'#c2255c',ang:'#e8590c',obcy2:'#f08c00',fiz:'#1971c2',inf:'#5f3dc4',filoz:'#868e96',lac:'#a0522d'};
-const WOJ={uw:'mazowieckie',pw:'mazowieckie',sgh:'mazowieckie',wum:'mazowieckie',sggw:'mazowieckie',urad:'mazowieckie',uj:'małopolskie',agh:'małopolskie',uek:'małopolskie',pwr:'dolnośląskie',umw:'dolnośląskie',uew:'dolnośląskie',uwr:'dolnośląskie',polsl:'śląskie',sum:'śląskie',us:'śląskie',uekat:'śląskie',pl:'łódzkie',ul:'łódzkie',uml:'łódzkie',put:'wielkopolskie',uam:'wielkopolskie',ump:'wielkopolskie',uep:'wielkopolskie',pum:'zachodniopomorskie',usz:'zachodniopomorskie',cmumk:'kujawsko-pomorskie',umk:'kujawsko-pomorskie',pbs:'kujawsko-pomorskie',ur:'podkarpackie',umlub:'lubelskie',umb:'podlaskie',uwb:'podlaskie',uwm:'warmińsko-mazurskie',ujk:'świętokrzyskie',uo:'opolskie',ug:'pomorskie',pg:'pomorskie',umg:'pomorskie',gumed:'pomorskie',uz:'lubuskie'};
+const WOJ={uw:'mazowieckie',pw:'mazowieckie',sgh:'mazowieckie',wum:'mazowieckie',sggw:'mazowieckie',urad:'mazowieckie',uj:'małopolskie',agh:'małopolskie',uek:'małopolskie',pwr:'dolnośląskie',umw:'dolnośląskie',uew:'dolnośląskie',uwr:'dolnośląskie',uken:'małopolskie',polsl:'śląskie',sum:'śląskie',us:'śląskie',uekat:'śląskie',pl:'łódzkie',ul:'łódzkie',uml:'łódzkie',put:'wielkopolskie',uam:'wielkopolskie',ump:'wielkopolskie',uep:'wielkopolskie',pum:'zachodniopomorskie',usz:'zachodniopomorskie',cmumk:'kujawsko-pomorskie',umk:'kujawsko-pomorskie',pbs:'kujawsko-pomorskie',ur:'podkarpackie',umlub:'lubelskie',umb:'podlaskie',uwb:'podlaskie',uwm:'warmińsko-mazurskie',ujk:'świętokrzyskie',uo:'opolskie',ug:'pomorskie',pg:'pomorskie',umg:'pomorskie',gumed:'pomorskie',uz:'lubuskie'};
 let WF='all';
 let FILTR='all',wyn={},ULUB=[];try{ULUB=JSON.parse(localStorage.getItem('ixl-ulub')||'[]')}catch(e){}
 try{wyn=JSON.parse(localStorage.getItem('ixl-kalk')||'{}')}catch(e){}
@@ -100,6 +100,14 @@ function porownaj(pusty){const box=$('#porownaj');const L=[];K.uczelnie.forEach(
     <i class="pbar"><i style="width:${pusty?0:Math.min(100,r.pkt/MX*100)}%"></i>${pr?`<em style="left:${pr[1]/MX*100}%"></em>`:''}</i></div>`}).join('')}</div></div>`}
 // Przy wpisywaniu nie przeliczamy ~700 kierunków po każdym znaku — czekamy, aż palce się zatrzymają.
 let _rt=0;function renderPozniej(ms=220){clearTimeout(_rt);_rt=setTimeout(()=>{zapisz();render()},ms)}
+function detHTML(u,k,r,pusty,ok,kid){return `        <table>${r.wyb.map(x=>`<tr><td>${x.p?NAZWA[x.p]:'<span class="mut">brak wyniku — '+x.s.p.map(p=>NAZWA[p]).join(', ')+'</span>'}</td><td class="mut">${x.uw?(x.uw[2]==='a'?'(P+'+x.uw[0]+')/2 lub (R+'+x.uw[1]+')/2':x.uw[2]==='s'?'P×'+x.uw[0].replace('.',',')+' + R×'+x.uw[1].replace('.',','):x.uw[2]==='r'?'R×'+x.uw[1].replace('.',',')+' (bez R: P×'+x.uw[0].replace('.',',')+')':(+x.uw[0]?'P×'+x.uw[0].replace('.',',')+' lub ':'')+'R×'+x.uw[1].replace('.',',')):x.m?'P×'+String(x.m).replace('.',',')+' lub R':TRYB[x.s.t]}</td><td>${x.uw?'':`× ${fmt(x.s.w)}${k.suma==='procent'?'%':''}`}</td><td><b>${fmt(Math.round(x.v*100)/100)}</b></td></tr>`).join('')}</table>
+        ${k.prog!=null?`<p class="${ok?'ok':'bad'}">${ok?'✓':'✗'} Minimum z uchwały: ${k.prog} pkt${ok?' — spełnione':''}. To nie jest próg przyjęcia z listy rankingowej.</p>`:''}
+        ${r.wym.length?`<p class="bad">✗ Wymagane minimum: ${r.wym.map(([p,m])=>NAZWA[p]+' rozsz. '+m+'%').join(', ')}.</p>`:''}
+        ${r.brak?`<p class="mut">Brakuje ${r.brak} ${r.brak>1?'przedmiotów':'przedmiotu'} — wpisz wynik, żeby wynik był pełny.</p>`:''}
+        <div class="zslot"></div><button type="button" class="btn udk" data-udk="${kid}">Udostępnij ten kierunek</button>
+        ${analiza(k,u,r.pkt,pusty)}
+        <p class="src">${u.akt}${k.s?`, s. ${k.s}`:''}${k.zal?` · <a href="${u.zalUrl?u.zalUrl.replace('{z}',k.zal):`https://rekrutacja-info.wum.edu.pl/sites/rekrutacja-info.wum.edu.pl/files/uchwala_senatu_42-2026_zalacznik_zalacznik_${k.zal}.pdf`}" target="_blank" rel="noopener">${u.zalUrl?'zasady tego kierunku':'zał. '+k.zal+' (ten kierunek)'}</a>`:''} · <a href="${u.zrodlo}" target="_blank" rel="noopener">${u.zrodloNazwa||'uchwała (PDF)'}</a>${k.url?` · <a href="${k.url}" target="_blank" rel="noopener">strona kierunku</a>`:''}${u.zrodlo2?` · <a href="${u.zrodlo2}" target="_blank" rel="noopener">zał. z przedmiotami</a>`:''}${u.uwaga?`<br>${u.uwaga}`:''}</p>
+`}
 function render(){
   const f=FILTR, lista=$('#wyniki');lista.innerHTML='';const frag=document.createDocumentFragment();
   const wiersze=[];
@@ -113,26 +121,21 @@ function render(){
   if($('#sort').value==='pct')wiersze.sort((a,b)=>b.r.pkt/(b.k.max||b.u.max)-a.r.pkt/(a.k.max||a.u.max));
   podium(pusty);porownaj(pusty);
   if(!pusty)wiersze.sort((a,b)=>(a.r.brak>0)-(b.r.brak>0));
-  wiersze.forEach(({u,k,r})=>{
+  const PORCJA=40;let pokazane=0;const dorysuj=()=>{const frag=document.createDocumentFragment();wiersze.slice(pokazane,pokazane+PORCJA).forEach(({u,k,r})=>{
     const MX=k.max||u.max, pct=r.pkt/MX*100, el=document.createElement('details');el.className='kier'+(!pusty&&r.brak?' niep':'');
     const ok=k.prog!=null?(r.pkt>=k.prog):null;
     const kid=u.id+'|'+k.n,ul=ULUB.includes(kid);
     el.innerHTML=`<summary><span class="u">${u.skrot}<button type="button" class="gw${ul?' on':''}" data-kid="${kid}" aria-label="${ul?'Usuń z porównania':'Dodaj do porównania'}" title="Porównaj">${ul?'★':'☆'}</button></span><span class="n">${k.n}<small>${u.nazwa}${u.zasady?` <i class="stare" title="Uchwała na 2027/2028 nie jest jeszcze opublikowana">zasady ${u.zasady}</i>`:''}</small></span>
       <span class="pk"><b>${pusty?'—':fmt(r.pkt)}</b><small>/ ${MX}</small>${!pusty&&r.brak?'<em class="nie">brakuje przedmiotu</em>':''}${!pusty&&!r.brak&&k.progi?(()=>{const pp=k.progi[k.progi.length-1],d=Math.round((r.pkt-pp[1])*10)/10;return `<em class="zp ${d>=0?'ok':'bad'}">${d>=0?'+'+fmt(d)+' nad progiem':fmt(d)+' do progu'} ${pp[0]}</em>`})():''}</span>
       <span class="bar"><i class="${r.brak?'sz':stan(k,r.pkt)}" style="width:${pusty?0:pct}%"></i>${k.progi?`<em class="pp" style="left:${k.progi[k.progi.length-1][1]/MX*100}%" title="próg ${k.progi[k.progi.length-1][0]}"></em>`:''}${k.prog!=null?`<em style="left:${k.prog/MX*100}%" title="minimum z uchwały"></em>`:''}</span></summary>
-      <div class="det">
-        <table>${r.wyb.map(x=>`<tr><td>${x.p?NAZWA[x.p]:'<span class="mut">brak wyniku — '+x.s.p.map(p=>NAZWA[p]).join(', ')+'</span>'}</td><td class="mut">${x.uw?(x.uw[2]==='a'?'(P+'+x.uw[0]+')/2 lub (R+'+x.uw[1]+')/2':x.uw[2]==='s'?'P×'+x.uw[0].replace('.',',')+' + R×'+x.uw[1].replace('.',','):x.uw[2]==='r'?'R×'+x.uw[1].replace('.',',')+' (bez R: P×'+x.uw[0].replace('.',',')+')':(+x.uw[0]?'P×'+x.uw[0].replace('.',',')+' lub ':'')+'R×'+x.uw[1].replace('.',',')):x.m?'P×'+String(x.m).replace('.',',')+' lub R':TRYB[x.s.t]}</td><td>${x.uw?'':`× ${fmt(x.s.w)}${k.suma==='procent'?'%':''}`}</td><td><b>${fmt(Math.round(x.v*100)/100)}</b></td></tr>`).join('')}</table>
-        ${k.prog!=null?`<p class="${ok?'ok':'bad'}">${ok?'✓':'✗'} Minimum z uchwały: ${k.prog} pkt${ok?' — spełnione':''}. To nie jest próg przyjęcia z listy rankingowej.</p>`:''}
-        ${r.wym.length?`<p class="bad">✗ Wymagane minimum: ${r.wym.map(([p,m])=>NAZWA[p]+' rozsz. '+m+'%').join(', ')}.</p>`:''}
-        ${r.brak?`<p class="mut">Brakuje ${r.brak} ${r.brak>1?'przedmiotów':'przedmiotu'} — wpisz wynik, żeby wynik był pełny.</p>`:''}
-        <div class="zslot"></div><button type="button" class="btn udk" data-udk="${kid}">Udostępnij ten kierunek</button>
-        ${analiza(k,u,r.pkt,pusty)}
-        <p class="src">${u.akt}${k.s?`, s. ${k.s}`:''}${k.zal?` · <a href="${u.zalUrl?u.zalUrl.replace('{z}',k.zal):`https://rekrutacja-info.wum.edu.pl/sites/rekrutacja-info.wum.edu.pl/files/uchwala_senatu_42-2026_zalacznik_zalacznik_${k.zal}.pdf`}" target="_blank" rel="noopener">${u.zalUrl?'zasady tego kierunku':'zał. '+k.zal+' (ten kierunek)'}</a>`:''} · <a href="${u.zrodlo}" target="_blank" rel="noopener">${u.zrodloNazwa||'uchwała (PDF)'}</a>${k.url?` · <a href="${k.url}" target="_blank" rel="noopener">strona kierunku</a>`:''}${u.zrodlo2?` · <a href="${u.zrodlo2}" target="_blank" rel="noopener">zał. z przedmiotami</a>`:''}${u.uwaga?`<br>${u.uwaga}`:''}</p>
-      </div>`;
-    el.addEventListener('toggle',()=>{const z=el.querySelector('.zslot');if(el.open&&z&&!z.dataset.ok&&Object.keys(wyn).length){z.dataset.ok=1;const rr=licz(k);z.innerHTML=ile(k,u,rr)+zysk(k,u,rr)}});
-    frag.append(el);});
-  lista.append(frag);
+      <div class="det"></div>`;
+    el.addEventListener('toggle',()=>{const dd=el.querySelector('.det');if(el.open&&!dd.dataset.ok){dd.dataset.ok=1;dd.innerHTML=detHTML(u,k,r,pusty,ok,kid)}const z=el.querySelector('.zslot');if(el.open&&z&&!z.dataset.ok&&Object.keys(wyn).length){z.dataset.ok=1;const rr=licz(k);z.innerHTML=ile(k,u,rr)+zysk(k,u,rr)}});
+    frag.append(el);});pokazane+=PORCJA;lista.append(frag);
+    if(pokazane<wiersze.length){const st=document.createElement('button');st.type='button';st.className='dalej btn';st.textContent=`Pokaż więcej kierunków (${wiersze.length-pokazane})`;lista.append(st);let zrob=()=>{zrob=()=>{};io.disconnect();st.remove();dorysuj()};const io=new IntersectionObserver(e=>{if(e[0].isIntersecting)zrob()},{rootMargin:'800px'});io.observe(st);st.onclick=()=>zrob()}};
+  DORYSUJ=dorysuj;dorysuj();
 }
+let DORYSUJ=null;
+function otworzKid(kid){const q=()=>document.querySelector(`#wyniki [data-kid="${CSS.escape(kid)}"]`);let el=q(),n=0;while(!el&&n++<80){const st=document.querySelector('#wyniki .dalej');if(!st)break;st.remove();DORYSUJ();el=q()}return el}
 
 // pola wyników
 const box=$('#pola'),dod=$('#dodaj');
@@ -163,7 +166,7 @@ ch.onclick=e=>{const b=e.target.closest('button');if(!b)return;FILTR=b.dataset.i
 document.addEventListener('click',async e=>{const ud=e.target.closest('[data-udk]');if(ud){e.preventDefault();const q=Object.entries(wyn).map(([a,v])=>a+':'+v).join(',');const url=location.href.split('#')[0]+'#'+(q?'w='+q+'&':'')+'k='+encodeURIComponent(ud.dataset.udk);try{if(navigator.share){await navigator.share({title:'Kalkulator punktów IndexLab',url});return}await navigator.clipboard.writeText(url);ud.textContent='Skopiowano link ✓';setTimeout(()=>ud.textContent='Udostępnij ten kierunek',2000)}catch(x){prompt('Skopiuj link:',url)}return}
   const g=e.target.closest('[data-kid]');const c=e.target.closest('[data-czysc]');if(c){ULUB=[];try{localStorage.setItem('ixl-ulub','[]')}catch(x){}render();return}
   if(!g)return;e.preventDefault();e.stopPropagation();const id=g.dataset.kid;ULUB=ULUB.includes(id)?ULUB.filter(x=>x!==id):[...ULUB,id].slice(-6);try{localStorage.setItem('ixl-ulub',JSON.stringify(ULUB))}catch(x){}
-  const open=[...document.querySelectorAll('details.kier[open] [data-kid]')].map(x=>x.dataset.kid);render();open.forEach(o=>{const el=document.querySelector(`#wyniki [data-kid="${CSS.escape(o)}"]`);el&&el.closest('details').setAttribute('open','')})},true);let tq;$('#szukaj').addEventListener('input',()=>{clearTimeout(tq);tq=setTimeout(render,120)});
+  const open=[...document.querySelectorAll('details.kier[open] [data-kid]')].map(x=>x.dataset.kid);render();open.forEach(o=>{const el=otworzKid(o);el&&(el.closest('details').open=true)})},true);let tq;$('#szukaj').addEventListener('input',()=>{clearTimeout(tq);tq=setTimeout(render,120)});
 $('#stan').textContent=K.stan;$('#ile').textContent=K.uczelnie.reduce((a,u)=>a+u.kierunki.length,0);
 $('#wkr').textContent=K.wkrotce.join(', ');$('#ileU').textContent=K.uczelnie.length;
 const nav=$('#nav'),mob=$('#mob');addEventListener('scroll',()=>nav.classList.toggle('sc',scrollY>8),{passive:true});
@@ -172,5 +175,5 @@ $('#zamknij').onclick=()=>{mob.classList.remove('on');$('#menu').setAttribute('a
 mob.addEventListener('click',e=>{if(e.target.closest('a'))mob.classList.remove('on')});
 const rk=$('#rok');if(rk)rk.textContent=new Date().getFullYear();
 render();
-if(CEL){const [uid,...rest]=CEL.split('|'),kn=rest.join('|');if(K.uczelnie.some(u=>u.id===uid)){FILTR=uid;ch.querySelectorAll('button').forEach(x=>x.setAttribute('aria-selected',x.dataset.id===uid));$('#szukaj').value=kn;render();const el=document.querySelector(`#wyniki [data-kid="${CSS.escape(CEL)}"]`);if(el){const d=el.closest('details');d.open=true;setTimeout(()=>d.scrollIntoView({behavior:'smooth',block:'start'}),200)}}}
+if(CEL){const [uid,...rest]=CEL.split('|'),kn=rest.join('|');if(K.uczelnie.some(u=>u.id===uid)){FILTR=uid;ch.querySelectorAll('button').forEach(x=>x.setAttribute('aria-selected',x.dataset.id===uid));$('#szukaj').value=kn;render();const el=otworzKid(CEL);if(el){const d=el.closest('details');d.open=true;setTimeout(()=>d.scrollIntoView({behavior:'smooth',block:'start'}),200)}}}
 })();

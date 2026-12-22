@@ -53,7 +53,9 @@ button{font:inherit;color:inherit}
 .logo .znak{width:32px;height:32px}
 .logo .nazwa{width:100px;height:auto}
 .links{display:flex;gap:26px;margin-left:auto;font-weight:500;font-size:15px}
-.links a{text-decoration:none;color:var(--mut);transition:color .2s}
+.links a{text-decoration:none;color:var(--mut);transition:color .2s;white-space:nowrap}
+@media(max-width:1360px){.links{gap:18px;font-size:14.5px}}
+@media(max-width:1240px){.links{display:none}.menu{display:grid}.nav .acts .btn:not(.pri){display:none}}
 .links a:hover,.links a.on{color:var(--ink)}
 .nav .acts{display:flex;gap:8px}
 .nav .btn{min-height:44px;padding:0 20px;font-size:15px}
@@ -348,10 +350,11 @@ footer .in{grid-template-columns:repeat(2,minmax(0,1fr))}footer .in>div:first-ch
 .oc ul{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
 .hp{min-height:470px}.phone{width:min(290px,86%)}
 .free-tag{width:92px;height:92px;font-size:15px}.cover{max-width:230px}.free-tag{top:-16px;right:-16px}}
-.mob{position:fixed;inset:0;z-index:30;background:var(--bg);padding:calc(18px + env(safe-area-inset-top,0px)) var(--gut) 24px;flex-direction:column;gap:8px}
+.mob{position:fixed;inset:0;z-index:30;background:var(--bg);padding:calc(18px + env(safe-area-inset-top,0px)) var(--gut) calc(32px + env(safe-area-inset-bottom,0px));flex-direction:column;gap:8px;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+.mob>*{flex-shrink:0}
 .mob.on{display:flex}
 .mob .top{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px}
-.mob a.l{font:700 32px "Inter Tight",sans-serif;letter-spacing:-.03em;text-decoration:none;padding-block:8px;border-bottom:1px solid var(--line)}
+.mob a.l{font:700 clamp(24px,7.5vw,32px) "Inter Tight",sans-serif;letter-spacing:-.03em;text-decoration:none;padding-block:8px;border-bottom:1px solid var(--line)}
 .mob .btn{margin-top:12px}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 

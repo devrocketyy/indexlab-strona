@@ -1,0 +1,22 @@
+/* Podstrony kalkulatora (k/…) — generuje narzedzia/kalkulator-seo.mjs */
+body{background:var(--bg);color:var(--ink)}
+.sn{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px var(--gut);border-bottom:1px solid var(--line)}
+.sn>a:first-child{font:800 22px "Inter Tight",sans-serif;letter-spacing:-.03em;text-decoration:none;color:var(--ink)}
+.sm{max-width:820px;margin:0 auto;padding:28px var(--gut) 56px}
+.sm h1{font-size:clamp(28px,5vw,44px);line-height:1.08;letter-spacing:-.03em;margin:10px 0 14px}
+.sm h2{font-size:22px;margin:32px 0 10px}
+.sm .lead{font-size:18px;color:var(--mut);margin-bottom:18px}
+.sm p{margin:8px 0}
+.ok{font-size:14px;color:var(--mut)}.ok a{color:inherit}
+.m{color:var(--mut);font-size:14px}
+.st{margin-top:16px;padding:10px 14px;border-radius:12px;background:#fff3bf;color:#7a5a00;font-size:14px}
+.wz{padding-left:20px;display:grid;gap:6px}.wz .o{color:var(--mut);font-size:14px}
+.sm table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+.sm th,.sm td{text-align:left;padding:8px 6px;border-bottom:1px solid var(--line)}
+.ls{list-style:none;padding:0;margin:22px 0;display:grid;gap:2px}
+.ls li{display:flex;justify-content:space-between;gap:12px;padding:10px 4px;border-bottom:1px solid var(--line)}
+.ls li span{color:var(--mut);font-size:14px;white-space:nowrap}
+.cta{margin-top:36px;padding:20px;border-radius:18px;background:var(--paper);display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between}
+.cta p{flex:1 1 280px;margin:0}
+.sf{padding:24px var(--gut);border-top:1px solid var(--line);color:var(--mut);font-size:13px;max-width:820px;margin:0 auto}
+@media (max-width:520px){.ls li{flex-direction:column;gap:2px}.ls li span{white-space:normal}}
