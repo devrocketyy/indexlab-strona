@@ -6,6 +6,9 @@ const KOL={bio:'var(--bio)',chem:'var(--che)',his:'var(--his)',wos:'var(--wos)',
 const WOJ={uw:'mazowieckie',pw:'mazowieckie',sgh:'mazowieckie',wum:'mazowieckie',sggw:'mazowieckie',urad:'mazowieckie',uj:'małopolskie',agh:'małopolskie',uek:'małopolskie',pwr:'dolnośląskie',umw:'dolnośląskie',uew:'dolnośląskie',uwr:'dolnośląskie',uken:'małopolskie',upl:'lubelskie',prz:'podkarpackie',zut:'zachodniopomorskie',polsl:'śląskie',sum:'śląskie',us:'śląskie',uekat:'śląskie',pl:'łódzkie',ul:'łódzkie',uml:'łódzkie',put:'wielkopolskie',uam:'wielkopolskie',ump:'wielkopolskie',uep:'wielkopolskie',pum:'zachodniopomorskie',usz:'zachodniopomorskie',cmumk:'kujawsko-pomorskie',umk:'kujawsko-pomorskie',pbs:'kujawsko-pomorskie',ur:'podkarpackie',umlub:'lubelskie',umb:'podlaskie',uwb:'podlaskie',uwm:'warmińsko-mazurskie',ujk:'świętokrzyskie',uo:'opolskie',ug:'pomorskie',pg:'pomorskie',umg:'pomorskie',gumed:'pomorskie',uz:'lubuskie'};
 K.uczelnie.forEach(u=>u.zaw&&u.kierunki.forEach(k=>{if(!k.zaw)k.zaw=u.zaw}));
 let WF='all';
+let ZOK=true,ZAWOD='';try{ZAWOD=localStorage.getItem('ixl-zawod')||''}catch(e){}
+try{const z=location.hash.match(/[#&]z=([^&]+)/);if(z)ZAWOD=decodeURIComponent(z[1])}catch(e){}
+const ZAWODY=[...new Set(K.uczelnie.flatMap(u=>u.kierunki.flatMap(k=>k.zawody||[])))].sort((a,b)=>a.localeCompare(b,'pl'));
 let FILTR='all',wyn={},ULUB=[];try{ULUB=JSON.parse(localStorage.getItem('ixl-ulub')||'[]')}catch(e){}
 try{wyn=JSON.parse(localStorage.getItem('ixl-kalk')||'{}')}catch(e){}
 let CEL=null;try{const c=location.hash.match(/[#&]k=([^&]+)/);if(c)CEL=decodeURIComponent(c[1])}catch(e){}
@@ -13,7 +16,7 @@ try{const h=location.hash.match(/^#w=([\w.,:-]+)/);if(h){wyn={};h[1].split(',').
 if(wyn.zaw!=null){if(wyn.zawPis==null)wyn.zawPis=wyn.zaw;if(wyn.zawPrak==null)wyn.zawPrak=wyn.zaw;delete wyn.zaw}
 const num=v=>{const x=parseFloat(v);return isFinite(x)?Math.max(0,Math.min(100,x)):null};
 
-function wartosc(t,p){if(p.startsWith('zaw')){const[q,m='1',m2]=p.split(':'),a=wyn.zawPis,b=wyn.zawPrak;if(a==null&&b==null)return null;if(q==='zawpp')return m*(a??0)+m2*(b??0);const Z=zawW();return m==='a'?(Z+100)/2:m==='b'?Math.max(Z,a??0,b??0):Z*m}let mP=.6,wp,wr;let rp;if(p.includes(':')){[p,wp,wr,rp]=p.split(':');t='W'}else if(p.includes('~')){[p,mP]=p.split('~');mP=+mP;t='PRx'}
+function wartosc(t,p){if(p.startsWith('zaw')){if(typeof ZOK!=='undefined'&&!ZOK)return null;const[q,m='1',m2]=p.split(':'),a=wyn.zawPis,b=wyn.zawPrak;if(a==null&&b==null)return null;if(q==='zawpp')return m*(a??0)+m2*(b??0);const Z=zawW();return m==='a'?(Z+100)/2:m==='b'?Math.max(Z,a??0,b??0):Z*m}let mP=.6,wp,wr;let rp;if(p.includes(':')){[p,wp,wr,rp]=p.split(':');t='W'}else if(p.includes('~')){[p,mP]=p.split('~');mP=+mP;t='PRx'}
   const P=wyn[p+'P'],R=wyn[p+'R'];if(t==='W'){if(+wp===0&&R==null)return null;if(P==null&&R==null)return null;if(rp==='a')return Math.max(P!=null?(P+ +wp)/2:0,R!=null?(R+ +wr)/2:0);if(rp==='s')return (P??0)*wp+(R??0)*wr;if(rp)return R!=null?R*wr:(P??0)*wp;return Math.max((P??0)*wp,(R??0)*wr)}
   const a=P??0,b=R??0;if(P==null&&R==null)return null;
   if(t==='P')return P;if(t==='R')return R;
@@ -21,7 +24,8 @@ function wartosc(t,p){if(p.startsWith('zaw')){const[q,m='1',m2]=p.split(':'),a=w
   if(t==='PWR')return Math.max(a,R==null?0:a+1.5*b,2.5*b);}
 
 function zawW(){const a=wyn.zawPis,b=wyn.zawPrak;return a==null&&b==null?null:a==null?b:b==null?a:(a+b)/2}
-function licz(k){ // najlepszy przydział przedmiotów do składników
+function zawOk(k){const z=typeof ZAWOD!=='undefined'?ZAWOD:'';return !k.zawody||(z?k.zawody.includes(z):k.zawody.length>0)}
+function licz(k){ZOK=zawOk(k); // najlepszy przydział przedmiotów do składników
   let best=null;
   const rek=(i,uz,sum,wyb)=>{
     if(i===k.sk.length){if(!best||sum>best.sum)best={sum,wyb:[...wyb]};return}
@@ -35,8 +39,8 @@ function licz(k){ // najlepszy przydział przedmiotów do składników
   let pkt=k.W?best.sum/k.W:k.suma==='srednia'?best.sum/W:k.suma==='procent'?best.sum/100:best.sum;
   const brak=best.wyb.filter(x=>!x.p&&!x.s.opc).length;
   const wym=(k.wym||[]).filter(([p,m])=>(wyn[p+'R']??0)<m);
-  if(k.alt&&zawW()!=null){const r2=licz(k.alt);if(r2.pkt>pkt)return {...r2,brak:0,wym:[],alt:true}}
-  let zp=0;if(k.zaw&&zawW()!=null){zp=k.zaw.plus!=null?k.zaw.plus:k.zaw.mn*zawW();pkt+=zp}
+  if(k.alt&&zawW()!=null&&zawOk(k)){const r2=licz(k.alt);if(r2.pkt>pkt)return {...r2,brak:0,wym:[],alt:true}}
+  let zp=0;if(k.zaw&&zawW()!=null&&zawOk(k)){zp=k.zaw.plus!=null?k.zaw.plus:k.zaw.mn*zawW();pkt+=zp}
   return {pkt:Math.round(pkt*100)/100,wyb:best.wyb,brak,wym,zp:Math.round(zp*100)/100};}
 
 function analiza(k,u,pkt,pusty){
@@ -105,7 +109,7 @@ function porownaj(pusty){const box=$('#porownaj');const L=[];K.uczelnie.forEach(
     <i class="pbar"><i style="width:${pusty?0:Math.min(100,r.pkt/MX*100)}%"></i>${pr?`<em style="left:${pr[1]/MX*100}%"></em>`:''}</i></div>`}).join('')}</div></div>`}
 // Przy wpisywaniu nie przeliczamy ~700 kierunków po każdym znaku — czekamy, aż palce się zatrzymają.
 let _rt=0;function renderPozniej(ms=220){clearTimeout(_rt);_rt=setTimeout(()=>{zapisz();render()},ms)}
-function detHTML(u,k,r,pusty,ok,kid){return `        ${r.alt?`<p class="mut">Liczone wariantem dla techników: ${k.alt.opis}.</p>`:''}<table>${r.zp?`<tr><td>Egzamin zawodowy (technik)</td><td class="mut">${k.zaw.plus!=null?(k.zaw.opis?'premia dla: '+k.zaw.opis:'premia z uchwały'):'× '+String(k.zaw.mn).replace('.',',')}</td><td><b>+${String(r.zp).replace('.',',')}</b></td></tr>`:''}${r.wyb.map(x=>`<tr><td>${x.p?NAZWA[x.p]:'<span class="mut">brak wyniku — '+x.s.p.map(p=>NAZWA[p]).join(', ')+'</span>'}</td><td class="mut">${x.p==='zawpp'?'pisemna × '+String(x.uw[0]).replace('.',',')+' + praktyczna × '+String(x.uw[1]).replace('.',','):x.p==='zaw'?(x.uw&&x.uw[0]==='a'?'(średnia + 100)/2':x.uw&&x.uw[0]==='b'?'najlepszy z: średnia, pisemna, praktyczna':'średnia × '+String(x.uw?x.uw[0]:1).replace('.',',')):x.uw?(x.uw[2]==='a'?'(P+'+x.uw[0]+')/2 lub (R+'+x.uw[1]+')/2':x.uw[2]==='s'?'P×'+x.uw[0].replace('.',',')+' + R×'+x.uw[1].replace('.',','):x.uw[2]==='r'?'R×'+x.uw[1].replace('.',',')+' (bez R: P×'+x.uw[0].replace('.',',')+')':(+x.uw[0]?'P×'+x.uw[0].replace('.',',')+' lub ':'')+'R×'+x.uw[1].replace('.',',')):x.m?'P×'+String(x.m).replace('.',',')+' lub R':TRYB[x.s.t]}</td><td>${x.uw?'':`× ${fmt(x.s.w)}${k.suma==='procent'?'%':''}`}</td><td><b>${fmt(Math.round(x.v*100)/100)}</b></td></tr>`).join('')}</table>
+function detHTML(u,k,r,pusty,ok,kid){return `        ${k.zawody&&zawW()!=null?(ZAWOD?(k.zawody.includes(ZAWOD)?`<p class="ok">✓ Egzamin zawodowy liczy się tu dla zawodu: ${ZAWOD}.</p>`:`<p class="mut">Twój zawód (${ZAWOD}) nie jest uwzględniany na tym kierunku${k.zawody.length?' — egzamin zawodowy liczy się tylko dla: '+k.zawody.join(', '):''}.</p>`):(k.zawody.length?`<p class="mut">Egzamin zawodowy doliczony przy założeniu, że masz jeden z zawodów: ${k.zawody.join(', ')}. Wybierz swój zawód, żeby to sprawdzić.</p>`:'')):''}${r.alt?`<p class="mut">Liczone wariantem dla techników: ${k.alt.opis}.</p>`:''}<table>${r.zp?`<tr><td>Egzamin zawodowy (technik)</td><td class="mut">${k.zaw.plus!=null?(k.zaw.opis?'premia dla: '+k.zaw.opis:'premia z uchwały'):'× '+String(k.zaw.mn).replace('.',',')}</td><td><b>+${String(r.zp).replace('.',',')}</b></td></tr>`:''}${r.wyb.map(x=>`<tr><td>${x.p?NAZWA[x.p]:'<span class="mut">brak wyniku — '+x.s.p.map(p=>NAZWA[p]).join(', ')+'</span>'}</td><td class="mut">${x.p==='zawpp'?'pisemna × '+String(x.uw[0]).replace('.',',')+' + praktyczna × '+String(x.uw[1]).replace('.',','):x.p==='zaw'?(x.uw&&x.uw[0]==='a'?'(średnia + 100)/2':x.uw&&x.uw[0]==='b'?'najlepszy z: średnia, pisemna, praktyczna':'średnia × '+String(x.uw?x.uw[0]:1).replace('.',',')):x.uw?(x.uw[2]==='a'?'(P+'+x.uw[0]+')/2 lub (R+'+x.uw[1]+')/2':x.uw[2]==='s'?'P×'+x.uw[0].replace('.',',')+' + R×'+x.uw[1].replace('.',','):x.uw[2]==='r'?'R×'+x.uw[1].replace('.',',')+' (bez R: P×'+x.uw[0].replace('.',',')+')':(+x.uw[0]?'P×'+x.uw[0].replace('.',',')+' lub ':'')+'R×'+x.uw[1].replace('.',',')):x.m?'P×'+String(x.m).replace('.',',')+' lub R':TRYB[x.s.t]}</td><td>${x.uw?'':`× ${fmt(x.s.w)}${k.suma==='procent'?'%':''}`}</td><td><b>${fmt(Math.round(x.v*100)/100)}</b></td></tr>`).join('')}</table>
         ${k.prog!=null?`<p class="${ok?'ok':'bad'}">${ok?'✓':'✗'} Minimum z uchwały: ${k.prog} pkt${ok?' — spełnione':''}. To nie jest próg przyjęcia z listy rankingowej.</p>`:''}
         ${r.wym.length?`<p class="bad">✗ Wymagane minimum: ${r.wym.map(([p,m])=>NAZWA[p]+' rozsz. '+m+'%').join(', ')}.</p>`:''}
         ${r.brak?`<p class="mut">Brakuje ${r.brak} ${r.brak>1?'przedmiotów':'przedmiotu'} — wpisz wynik, żeby wynik był pełny.</p>`:''}
@@ -154,18 +158,19 @@ function pola(){box.innerHTML='';dod.innerHTML='';
   K.przedmioty.forEach(([id,n])=>{if(wybrane.includes(id)||(!wiecej&&RZADKIE.includes(id)))return;const b=document.createElement('button');b.type='button';b.dataset.a=id;b.style.setProperty('--c',KOL[id]||'var(--mut)');b.innerHTML=`<i></i>${n}`;dod.append(b)});
   if(!wiecej&&RZADKIE.some(id=>!wybrane.includes(id))){const b=document.createElement('button');b.type='button';b.className='wiecej';b.dataset.w='1';b.textContent='więcej przedmiotów…';dod.append(b)}
   const z=document.createElement('div');z.className='pole zaw';z.style.setProperty('--c','#5c940d');
-  z.innerHTML=`<span class="pn"><i></i>Egzamin zawodowy<br><small>pisemna / praktyczna</small></span><input inputmode="decimal" placeholder="pis." data-k="zawPis" value="${wyn.zawPis??''}" aria-label="Egzamin zawodowy, część pisemna — średnia z kwalifikacji %"><input inputmode="decimal" placeholder="prakt." data-k="zawPrak" value="${wyn.zawPrak??''}" aria-label="Egzamin zawodowy, część praktyczna — średnia z kwalifikacji %"><span class="usun"></span><small class="zawp">Z dyplomu technika: średni % z części pisemnych i z części praktycznych wszystkich kwalifikacji. Uczelnia liczy z nich to, co przewiduje jej uchwała.</small>`;
+  z.innerHTML=`<span class="pn"><i></i>Egzamin zawodowy (pis. / prakt.)</span><input inputmode="decimal" placeholder="pis." data-k="zawPis" value="${wyn.zawPis??''}" aria-label="Egzamin zawodowy, część pisemna — średnia z kwalifikacji %"><input inputmode="decimal" placeholder="prakt." data-k="zawPrak" value="${wyn.zawPrak??''}" aria-label="Egzamin zawodowy, część praktyczna — średnia z kwalifikacji %"><span class="usun"></span><small class="zawp">Z dyplomu technika: średni % z części pisemnych i z części praktycznych wszystkich kwalifikacji. Uczelnia liczy z nich to, co przewiduje jej uchwała.</small><label class="zawod"><span>Twój zawód</span><input list="zawody" id="zawod" placeholder="np. technik ekonomista" value="${ZAWOD.replace(/"/g,'&quot;')}" autocomplete="off"><datalist id="zawody">${ZAWODY.map(z=>`<option value="${z}">`).join('')}</datalist></label><small class="zawp">Większość uczelni liczy egzamin zawodowy tylko technikom z zawodów przypisanych do kierunku. Wybierz zawód, a kalkulator uwzględni egzamin tylko tam, gdzie się liczy.</small>`;
   box.append(z);
   $('#dodajW').hidden=!dod.children.length}
 dod.onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.w){wiecej=true;pola();return}wybrane.push(b.dataset.a);pola();const i=box.querySelector(`[data-k="${b.dataset.a}R"]`);i&&i.focus()};
 box.addEventListener('click',e=>{const b=e.target.closest('[data-u]');if(!b)return;const id=b.dataset.u;wybrane=wybrane.filter(x=>x!==id);delete wyn[id+'P'];delete wyn[id+'R'];zapisz();pola();render()});
+box.addEventListener('change',e=>{if(e.target.id!=='zawod')return;const v=e.target.value.trim().toLowerCase();ZAWOD=ZAWODY.includes(v)?v:'';if(!ZAWOD)e.target.value='';try{localStorage.setItem('ixl-zawod',ZAWOD)}catch(x){}render()});
 box.addEventListener('input',e=>{const k=e.target.dataset.k;if(!k)return;const v=num(e.target.value.replace(',','.'));
   if(v==null)delete wyn[k];else wyn[k]=v;renderPozniej()});
 $('#wyczysc').onclick=()=>{wyn={};wybrane=[...OBOW];try{localStorage.removeItem('ixl-kalk')}catch(e){}pola();render()};
 $('#przyklad').onclick=()=>{setTimeout(()=>$('#top').scrollIntoView({behavior:'smooth',block:'center'}),50);wyn={polP:78,matP:92,matR:74,angP:96,angR:88,bioR:81,chemR:76,fizR:62,infR:70,wosR:68,hisR:64};
   wybrane=[...OBOW,'bio','chem','fiz','inf','his','wos'];zapisz();pola();render()};
 pola();
-$('#udostepnij').onclick=async()=>{const q=Object.entries(wyn).map(([k,v])=>k+':'+v).join(',');const url=location.href.split('#')[0]+'#w='+q;
+$('#udostepnij').onclick=async()=>{const q=Object.entries(wyn).map(([k,v])=>k+':'+v).join(',');const url=location.href.split('#')[0]+'#w='+q+(ZAWOD?'&z='+encodeURIComponent(ZAWOD):'');
   try{if(navigator.share){await navigator.share({title:'Moje punkty — kalkulator IndexLab',url});return}await navigator.clipboard.writeText(url);$('#udostepnij').textContent='Skopiowano link ✓';setTimeout(()=>$('#udostepnij').textContent='Udostępnij wynik',2000)}catch(e){prompt('Skopiuj link:',url)}};
 const ch=$('#chipy');[['all','Wszystkie'],...K.uczelnie.map(u=>[u.id,u.skrot])].forEach(([id,n])=>{const b=document.createElement('button');b.type='button';b.role='tab';b.textContent=n;b.dataset.id=id;b.setAttribute('aria-selected',id===FILTR);if(id!=='all')b.title=K.uczelnie.find(u=>u.id===id).nazwa;ch.append(b)});
 const sw=document.createElement('label');sw.className='sortuj';sw.innerHTML='Województwo <select id="woj"><option value="all">wszystkie</option>'+[...new Set(Object.values(WOJ))].sort((a,b)=>a.localeCompare(b,'pl')).map(w=>`<option>${w}</option>`).join('')+'</select>';$('.sortuj').before(sw);

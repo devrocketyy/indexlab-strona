@@ -25,10 +25,9 @@ Wszystko, co trzeba przestawić przed otwarciem strony dla wszystkich, w jednym 
 - [ ] `node narzedzia/kalkulator-test.mjs` (musi pokazać „Wszystko się zgadza”).
 - [ ] `node narzedzia/kalkulator-seo.mjs` (odświeża podstrony).
 - [ ] Uczelnie z zasadami 2026/27 (GUMed, UMG): podmienić na uchwały 2027/28, gdy wyjdą, i usunąć pole `zasady`.
-- [ ] UP Lublin (zasady 2026/27 ze strony uczelni): gdy wyjdzie załącznik nr 3 do uchwały 49/2025-2026, sprawdzić przedmioty i mnożniki i usunąć pole `zasady`.
 - [ ] UP Poznań: dodać po 31.03.2027 — uchwała 90/2026 zostawia szczegółową punktację Rektorowi.
 - [ ] AGH Inżynieria i analiza danych: próg 2026 równy 100% skali — sprawdzić w źródle, czy to nie błąd przepisania.
-- [ ] Kalkulator nie dolicza punktów za egzamin zawodowy (UP Lublin +30, ZUT do +10, PRz Stalowa Wola +25/50) — opisane w uwagach uczelni.
+- [ ] Egzamin zawodowy: listy zawodów per kierunek przepisane z uchwał (pole `zawody`); przy zmianie uchwał sprawdzić je ponownie. PRz (Stalowa Wola) nadal bez premii.
 - [ ] Nadal brak dokumentów 2027/28: UMCS, UKSW, PK, PL, UJD, Uniwersytet Kaliski, Politechnika Białostocka; UO nie publikuje progów.
 - [ ] SGH: źródłem jest tekst uchwały nr 223 przepisany przez otouczelnie.pl — podmienić na PDF z sgh.waw.pl, gdy będzie dostępny.
 
