@@ -200,6 +200,18 @@ button.usun:hover{background:var(--card);color:var(--bad)}
 .rown{margin-top:10px;font-size:15px}
 .dalej{display:block;width:100%;margin:8px 0 16px;min-height:46px;font-size:15px}
 
-.pole.zaw{flex-wrap:wrap}.pole.zaw .zawp{flex-basis:100%;grid-column:1/-1;color:var(--mut);font-size:12.5px;line-height:1.4;margin-top:2px}
-.pole.zaw .zawod{grid-column:1/-1;display:flex;flex-direction:column;gap:4px;margin-top:8px;font-size:13px;font-weight:600}
-.pole.zaw .zawod input{width:100%;text-align:left;padding:0 14px}
+.zawblok{margin-top:14px;padding:16px;border-radius:18px;background:var(--card);border:1px solid var(--line)}
+.zawblok .zt{display:flex;align-items:center;gap:10px;font-size:15px;font-weight:600;flex-wrap:wrap}
+.zawblok .zt i{width:10px;height:10px;border-radius:50%;background:#5c940d;flex:none}
+.zawblok .zt small{font-weight:500;color:var(--mut);font-size:12.5px}
+.zawblok .zpola{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.zawblok label{display:flex;flex-direction:column;gap:5px;font-size:12.5px;font-weight:600;color:var(--mut)}
+.zawblok input{width:100%;height:44px;border-radius:14px;border:1.5px solid var(--line);background:var(--bg,#fff);color:var(--ink);font:600 16px Inter,sans-serif;padding:0 14px;box-sizing:border-box}
+.zawblok .zpola input{text-align:center;font-variant-numeric:tabular-nums}
+.zawblok input:focus{outline:none;border-color:var(--ink)}
+.zawblok .zpola input:not(:placeholder-shown){border-color:color-mix(in srgb,#5c940d 60%,var(--line));background:color-mix(in srgb,#5c940d 7%,var(--card))}
+.zawblok .zawod{margin-top:12px}
+.zawblok .zawp{margin:10px 0 0;font-size:12.5px;line-height:1.45;color:var(--mut)}
+.tzw{display:flex;align-items:center;gap:8px;font-size:14px;font-weight:600;min-height:40px;padding:8px 14px;border-radius:16px;border:1.5px solid color-mix(in srgb,#5c940d 50%,var(--line));background:color-mix(in srgb,#5c940d 6%,var(--card));cursor:pointer}
+.tzw[hidden]{display:none}
+.tzw input{width:18px;height:18px;accent-color:#5c940d}
