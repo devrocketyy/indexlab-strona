@@ -1,6 +1,9 @@
 // IndexLab — strona główna. Interaktywne pokazy (fiszki, quiz, podcast, ocena AI), cennik i e-book.
 // Ceny tylko do wyświetlenia — kwoty pobiera Stripe w aplikacji (js/config.js → PREMIUM.cennik).
 {
+// Przewijanie do sekcji: odstęp dokładnie równy wysokości paska (bez paska poprzedniej sekcji nad nagłówkiem).
+{const nav=document.querySelector('.nav');if(nav){const h=()=>document.documentElement.style.setProperty('--navh',Math.round(nav.getBoundingClientRect().height)+'px');h();addEventListener('resize',h);if(window.ResizeObserver)new ResizeObserver(h).observe(nav);if(location.hash.length>1)addEventListener('load',()=>{const t=document.getElementById(decodeURIComponent(location.hash.slice(1)));t&&t.scrollIntoView({behavior:'instant'})});}}
+
 const $ = (s) => document.querySelector(s);
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const nf = (n) => n.toLocaleString('pl-PL');
