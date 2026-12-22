@@ -1,7 +1,7 @@
 /* Kalkulator punktów — silnik i widok. Dane w dane.js. */
 (()=>{
 const K=window.KALK, $=s=>document.querySelector(s);
-const NAZWA=Object.fromEntries(K.przedmioty);
+const NAZWA=Object.fromEntries(K.przedmioty);NAZWA.zaw='Egzamin zawodowy';
 const KOL={bio:'var(--bio)',chem:'var(--che)',his:'var(--his)',wos:'var(--wos)',geo:'var(--geo)',mat:'#3b5bdb',biz:'#2b8a3e',hsz:'#d6336c',hmu:'#ae3ec9',gre:'#495057',pol:'#c2255c',ang:'#e8590c',obcy2:'#f08c00',fiz:'#1971c2',inf:'#5f3dc4',filoz:'#868e96',lac:'#a0522d'};
 const WOJ={uw:'mazowieckie',pw:'mazowieckie',sgh:'mazowieckie',wum:'mazowieckie',sggw:'mazowieckie',urad:'mazowieckie',uj:'małopolskie',agh:'małopolskie',uek:'małopolskie',pwr:'dolnośląskie',umw:'dolnośląskie',uew:'dolnośląskie',uwr:'dolnośląskie',uken:'małopolskie',upl:'lubelskie',prz:'podkarpackie',zut:'zachodniopomorskie',polsl:'śląskie',sum:'śląskie',us:'śląskie',uekat:'śląskie',pl:'łódzkie',ul:'łódzkie',uml:'łódzkie',put:'wielkopolskie',uam:'wielkopolskie',ump:'wielkopolskie',uep:'wielkopolskie',pum:'zachodniopomorskie',usz:'zachodniopomorskie',cmumk:'kujawsko-pomorskie',umk:'kujawsko-pomorskie',pbs:'kujawsko-pomorskie',ur:'podkarpackie',umlub:'lubelskie',umb:'podlaskie',uwb:'podlaskie',uwm:'warmińsko-mazurskie',ujk:'świętokrzyskie',uo:'opolskie',ug:'pomorskie',pg:'pomorskie',umg:'pomorskie',gumed:'pomorskie',uz:'lubuskie'};
 K.uczelnie.forEach(u=>u.zaw&&u.kierunki.forEach(k=>{if(!k.zaw)k.zaw=u.zaw}));
@@ -12,7 +12,7 @@ let CEL=null;try{const c=location.hash.match(/[#&]k=([^&]+)/);if(c)CEL=decodeURI
 try{const h=location.hash.match(/^#w=([\w.,:-]+)/);if(h){wyn={};h[1].split(',').forEach(x=>{const[k,v]=x.split(':');if(k&&isFinite(+v))wyn[k]=Math.max(0,Math.min(100,+v))})}}catch(e){}
 const num=v=>{const x=parseFloat(v);return isFinite(x)?Math.max(0,Math.min(100,x)):null};
 
-function wartosc(t,p){let mP=.6,wp,wr;let rp;if(p.includes(':')){[p,wp,wr,rp]=p.split(':');t='W'}else if(p.includes('~')){[p,mP]=p.split('~');mP=+mP;t='PRx'}
+function wartosc(t,p){if(p.startsWith('zaw')){const m=p.split(':')[1]||'1';return wyn.zaw==null?null:m==='a'?(wyn.zaw+100)/2:wyn.zaw*m}let mP=.6,wp,wr;let rp;if(p.includes(':')){[p,wp,wr,rp]=p.split(':');t='W'}else if(p.includes('~')){[p,mP]=p.split('~');mP=+mP;t='PRx'}
   const P=wyn[p+'P'],R=wyn[p+'R'];if(t==='W'){if(+wp===0&&R==null)return null;if(P==null&&R==null)return null;if(rp==='a')return Math.max(P!=null?(P+ +wp)/2:0,R!=null?(R+ +wr)/2:0);if(rp==='s')return (P??0)*wp+(R??0)*wr;if(rp)return R!=null?R*wr:(P??0)*wp;return Math.max((P??0)*wp,(R??0)*wr)}
   const a=P??0,b=R??0;if(P==null&&R==null)return null;
   if(t==='P')return P;if(t==='R')return R;
@@ -33,6 +33,7 @@ function licz(k){ // najlepszy przydział przedmiotów do składników
   let pkt=k.W?best.sum/k.W:k.suma==='srednia'?best.sum/W:k.suma==='procent'?best.sum/100:best.sum;
   const brak=best.wyb.filter(x=>!x.p&&!x.s.opc).length;
   const wym=(k.wym||[]).filter(([p,m])=>(wyn[p+'R']??0)<m);
+  if(k.alt&&wyn.zaw!=null){const r2=licz(k.alt);if(r2.pkt>pkt)return {...r2,brak:0,wym:[],alt:true}}
   let zp=0;if(k.zaw&&wyn.zaw!=null){zp=k.zaw.plus!=null?k.zaw.plus:k.zaw.mn*wyn.zaw;pkt+=zp}
   return {pkt:Math.round(pkt*100)/100,wyb:best.wyb,brak,wym,zp:Math.round(zp*100)/100};}
 
@@ -102,7 +103,7 @@ function porownaj(pusty){const box=$('#porownaj');const L=[];K.uczelnie.forEach(
     <i class="pbar"><i style="width:${pusty?0:Math.min(100,r.pkt/MX*100)}%"></i>${pr?`<em style="left:${pr[1]/MX*100}%"></em>`:''}</i></div>`}).join('')}</div></div>`}
 // Przy wpisywaniu nie przeliczamy ~700 kierunków po każdym znaku — czekamy, aż palce się zatrzymają.
 let _rt=0;function renderPozniej(ms=220){clearTimeout(_rt);_rt=setTimeout(()=>{zapisz();render()},ms)}
-function detHTML(u,k,r,pusty,ok,kid){return `        <table>${r.zp?`<tr><td>Egzamin zawodowy (technik)</td><td class="mut">${k.zaw.plus!=null?'premia z uchwały':'× '+String(k.zaw.mn).replace('.',',')}</td><td><b>+${String(r.zp).replace('.',',')}</b></td></tr>`:''}${r.wyb.map(x=>`<tr><td>${x.p?NAZWA[x.p]:'<span class="mut">brak wyniku — '+x.s.p.map(p=>NAZWA[p]).join(', ')+'</span>'}</td><td class="mut">${x.uw?(x.uw[2]==='a'?'(P+'+x.uw[0]+')/2 lub (R+'+x.uw[1]+')/2':x.uw[2]==='s'?'P×'+x.uw[0].replace('.',',')+' + R×'+x.uw[1].replace('.',','):x.uw[2]==='r'?'R×'+x.uw[1].replace('.',',')+' (bez R: P×'+x.uw[0].replace('.',',')+')':(+x.uw[0]?'P×'+x.uw[0].replace('.',',')+' lub ':'')+'R×'+x.uw[1].replace('.',',')):x.m?'P×'+String(x.m).replace('.',',')+' lub R':TRYB[x.s.t]}</td><td>${x.uw?'':`× ${fmt(x.s.w)}${k.suma==='procent'?'%':''}`}</td><td><b>${fmt(Math.round(x.v*100)/100)}</b></td></tr>`).join('')}</table>
+function detHTML(u,k,r,pusty,ok,kid){return `        ${r.alt?`<p class="mut">Liczone wariantem dla techników: ${k.alt.opis}.</p>`:''}<table>${r.zp?`<tr><td>Egzamin zawodowy (technik)</td><td class="mut">${k.zaw.plus!=null?(k.zaw.opis?'premia dla: '+k.zaw.opis:'premia z uchwały'):'× '+String(k.zaw.mn).replace('.',',')}</td><td><b>+${String(r.zp).replace('.',',')}</b></td></tr>`:''}${r.wyb.map(x=>`<tr><td>${x.p?NAZWA[x.p]:'<span class="mut">brak wyniku — '+x.s.p.map(p=>NAZWA[p]).join(', ')+'</span>'}</td><td class="mut">${x.p==='zaw'?(x.uw&&x.uw[0]==='a'?'(wynik + 100)/2':'wynik × '+String(x.uw?x.uw[0]:1).replace('.',',')):x.uw?(x.uw[2]==='a'?'(P+'+x.uw[0]+')/2 lub (R+'+x.uw[1]+')/2':x.uw[2]==='s'?'P×'+x.uw[0].replace('.',',')+' + R×'+x.uw[1].replace('.',','):x.uw[2]==='r'?'R×'+x.uw[1].replace('.',',')+' (bez R: P×'+x.uw[0].replace('.',',')+')':(+x.uw[0]?'P×'+x.uw[0].replace('.',',')+' lub ':'')+'R×'+x.uw[1].replace('.',',')):x.m?'P×'+String(x.m).replace('.',',')+' lub R':TRYB[x.s.t]}</td><td>${x.uw?'':`× ${fmt(x.s.w)}${k.suma==='procent'?'%':''}`}</td><td><b>${fmt(Math.round(x.v*100)/100)}</b></td></tr>`).join('')}</table>
         ${k.prog!=null?`<p class="${ok?'ok':'bad'}">${ok?'✓':'✗'} Minimum z uchwały: ${k.prog} pkt${ok?' — spełnione':''}. To nie jest próg przyjęcia z listy rankingowej.</p>`:''}
         ${r.wym.length?`<p class="bad">✗ Wymagane minimum: ${r.wym.map(([p,m])=>NAZWA[p]+' rozsz. '+m+'%').join(', ')}.</p>`:''}
         ${r.brak?`<p class="mut">Brakuje ${r.brak} ${r.brak>1?'przedmiotów':'przedmiotu'} — wpisz wynik, żeby wynik był pełny.</p>`:''}
