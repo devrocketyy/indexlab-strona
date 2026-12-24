@@ -296,10 +296,10 @@ if (ef) ef.addEventListener('submit', async (e) => {
 // ---------- start ----------
 setAcc(cur); rysujWybor(); karta(); pokazPrzedmiot('bio'); cennik(); ebook();
 
-// Kursy olimpijskie: karuzela z przenikaniem. Sama zmienia kurs co 7 s; palec, strzałki, kropki i nazwy kursów
-// przełączają od razu, a automat wraca po 15 s bez ruchu. Najechanie myszą wstrzymuje zmianę.
+// Kursy olimpijskie: karuzela z przenikaniem. Sama zmienia kurs co 8 s; palec, strzałki, kropki i nazwy kursów
+// przełączają od razu, a automat wraca po 10 s bez ruchu. Zmienia się też przy ograniczonych animacjach (wtedy samo przenikanie).
 {const tr=document.getElementById('ktrack');if(tr){const sek=document.getElementById('kursy'),kar=document.getElementById('kkar'),sl=[...tr.children],dots=[...document.querySelectorAll('.kdots button')],chips=[...document.querySelectorAll('.kinfo2 .kl button')];
-const ruch=!matchMedia('(prefers-reduced-motion: reduce)').matches,T=7000;let i=-1,tm=null,wrot=null,widac=false,mysz=false,reczny=false;
+const ruch=!matchMedia('(prefers-reduced-motion: reduce)').matches,T=8000;let i=-1,tm=null,wrot=null,widac=false,mysz=false,reczny=false;
 sek.style.setProperty('--kt',T+'ms');
 const odnow=d=>{d.style.animation='none';void d.offsetWidth;d.style.animation=''};
 const pokaz=(n,k)=>{const x=(n+sl.length)%sl.length;if(x===i)return;k=k||(x>i?1:-1);
@@ -307,15 +307,13 @@ const pokaz=(n,k)=>{const x=(n+sl.length)%sl.length;if(x===i)return;k=k||(x>i?1:
   sl.forEach((s,m)=>{s.classList.toggle('on',m===x);s.setAttribute('aria-hidden',m!==x);s.inert=m!==x});
   i=x;dots.forEach((d,m)=>d.setAttribute('aria-selected',m===i));odnow(dots[i]);chips.forEach(c=>c.classList.toggle('on',+c.dataset.k===i))};
 const stopT=()=>{clearInterval(tm);tm=null};
-const start=()=>{stopT();if(!ruch||!widac||mysz||reczny||document.hidden)return;sek.classList.remove('kstop','kpauza');odnow(dots[i]);tm=setInterval(()=>pokaz(i+1,1),T)};
-const recznie=(n,k)=>{pokaz(n,k);stopT();reczny=true;sek.classList.add('kstop');clearTimeout(wrot);wrot=setTimeout(()=>{reczny=false;start()},15000)};
+const start=()=>{stopT();if(!widac||mysz||reczny||document.hidden)return;sek.classList.remove('kstop','kpauza');odnow(dots[i]);tm=setInterval(()=>pokaz(i+1,1),T)};
+const recznie=(n,k)=>{pokaz(n,k);stopT();reczny=true;sek.classList.add('kstop');clearTimeout(wrot);wrot=setTimeout(()=>{reczny=false;start()},10000)};
 document.querySelectorAll('.karr').forEach(b=>b.onclick=()=>recznie(i+ +b.dataset.d,+b.dataset.d));
 dots.forEach((d,m)=>d.onclick=()=>recznie(m));chips.forEach(c=>c.onclick=()=>recznie(+c.dataset.k));
 let x0=null,y0=0;tr.addEventListener('pointerdown',e=>{x0=e.clientX;y0=e.clientY},{passive:true});
 tr.addEventListener('pointerup',e=>{if(x0==null)return;const dx=e.clientX-x0,dy=e.clientY-y0;x0=null;if(Math.abs(dx)>40&&Math.abs(dx)>Math.abs(dy))recznie(i+(dx<0?1:-1),dx<0?1:-1)},{passive:true});
 tr.addEventListener('pointercancel',()=>{x0=null});
-kar.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse'){mysz=true;stopT();sek.classList.add('kpauza')}});
-kar.addEventListener('pointerleave',e=>{if(e.pointerType==='mouse'){mysz=false;start()}});
 document.addEventListener('visibilitychange',start);
 pokaz(0,1);
 if('IntersectionObserver' in window)new IntersectionObserver(e=>{widac=e[0].isIntersecting;widac?start():stopT()},{threshold:.3}).observe(kar);else{widac=true;start()}}}
