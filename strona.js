@@ -296,16 +296,26 @@ if (ef) ef.addEventListener('submit', async (e) => {
 // ---------- start ----------
 setAcc(cur); rysujWybor(); karta(); pokazPrzedmiot('bio'); cennik(); ebook();
 
-// Kursy olimpijskie: karuzela (przesuwanie palcem, strzałki, kropki, automatyczna zmiana co 6 s; stop po interakcji).
-{const tr=document.getElementById('ktrack');if(tr){const sl=[...tr.children],dots=[...document.querySelectorAll('.kdots button')],chips=[...document.querySelectorAll('.kinfo2 .kl button')];let i=0,auto=!matchMedia('(prefers-reduced-motion: reduce)').matches,tm;
-const pokaz=n=>{i=(n+sl.length)%sl.length;tr.scrollTo({left:sl[i].offsetLeft-tr.offsetLeft,behavior:'smooth'})};
-const zaznacz=()=>{const n=Math.round(tr.scrollLeft/Math.max(1,tr.clientWidth));i=Math.min(sl.length-1,Math.max(0,n));dots.forEach((d,k)=>d.setAttribute('aria-selected',k===i));chips.forEach(c=>c.classList.toggle('on',+c.dataset.k===i))};
-const stop=()=>{auto=false;clearInterval(tm)};
-tr.addEventListener('scroll',()=>{clearTimeout(tr._t);tr._t=setTimeout(zaznacz,60)},{passive:true});
-['pointerdown','touchstart','wheel'].forEach(ev=>tr.addEventListener(ev,stop,{passive:true}));
-document.querySelectorAll('.karr').forEach(b=>b.onclick=()=>{stop();pokaz(i+ +b.dataset.d)});
-dots.forEach((d,k)=>d.onclick=()=>{stop();pokaz(k)});chips.forEach(c=>c.onclick=()=>{stop();pokaz(+c.dataset.k)});
-const kar=document.getElementById('kkar');kar.addEventListener('mouseenter',()=>clearInterval(tm));kar.addEventListener('mouseleave',()=>{if(auto)start()});
-const start=()=>{clearInterval(tm);tm=setInterval(()=>{if(!document.hidden)pokaz(i+1)},6000)};
-if(auto&&'IntersectionObserver' in window)new IntersectionObserver(e=>{e[0].isIntersecting&&auto?start():clearInterval(tm)}).observe(tr);zaznacz();}}
+// Kursy olimpijskie: karuzela z przenikaniem. Sama zmienia kurs co 7 s; palec, strzałki, kropki i nazwy kursów
+// przełączają od razu, a automat wraca po 15 s bez ruchu. Najechanie myszą wstrzymuje zmianę.
+{const tr=document.getElementById('ktrack');if(tr){const sek=document.getElementById('kursy'),kar=document.getElementById('kkar'),sl=[...tr.children],dots=[...document.querySelectorAll('.kdots button')],chips=[...document.querySelectorAll('.kinfo2 .kl button')];
+const ruch=!matchMedia('(prefers-reduced-motion: reduce)').matches,T=7000;let i=-1,tm=null,wrot=null,widac=false,mysz=false,reczny=false;
+sek.style.setProperty('--kt',T+'ms');
+const odnow=d=>{d.style.animation='none';void d.offsetWidth;d.style.animation=''};
+const pokaz=(n,k)=>{const x=(n+sl.length)%sl.length;if(x===i)return;k=k||(x>i?1:-1);
+  sl.forEach((s,m)=>{s.classList.toggle('wstecz',k<0);s.classList.toggle('on',m===x);s.setAttribute('aria-hidden',m!==x);s.inert=m!==x});
+  i=x;dots.forEach((d,m)=>d.setAttribute('aria-selected',m===i));odnow(dots[i]);chips.forEach(c=>c.classList.toggle('on',+c.dataset.k===i))};
+const stopT=()=>{clearInterval(tm);tm=null};
+const start=()=>{stopT();if(!ruch||!widac||mysz||reczny||document.hidden)return;sek.classList.remove('kstop','kpauza');odnow(dots[i]);tm=setInterval(()=>pokaz(i+1,1),T)};
+const recznie=(n,k)=>{pokaz(n,k);stopT();reczny=true;sek.classList.add('kstop');clearTimeout(wrot);wrot=setTimeout(()=>{reczny=false;start()},15000)};
+document.querySelectorAll('.karr').forEach(b=>b.onclick=()=>recznie(i+ +b.dataset.d,+b.dataset.d));
+dots.forEach((d,m)=>d.onclick=()=>recznie(m));chips.forEach(c=>c.onclick=()=>recznie(+c.dataset.k));
+let x0=null,y0=0;tr.addEventListener('pointerdown',e=>{x0=e.clientX;y0=e.clientY},{passive:true});
+tr.addEventListener('pointerup',e=>{if(x0==null)return;const dx=e.clientX-x0,dy=e.clientY-y0;x0=null;if(Math.abs(dx)>40&&Math.abs(dx)>Math.abs(dy))recznie(i+(dx<0?1:-1),dx<0?1:-1)},{passive:true});
+tr.addEventListener('pointercancel',()=>{x0=null});
+kar.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse'){mysz=true;stopT();sek.classList.add('kpauza')}});
+kar.addEventListener('pointerleave',e=>{if(e.pointerType==='mouse'){mysz=false;start()}});
+document.addEventListener('visibilitychange',start);
+pokaz(0,1);
+if('IntersectionObserver' in window)new IntersectionObserver(e=>{widac=e[0].isIntersecting;widac?start():stopT()},{threshold:.3}).observe(kar);else{widac=true;start()}}}
 }
