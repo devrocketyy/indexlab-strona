@@ -21,7 +21,10 @@ Wszystko, co trzeba przestawić przed otwarciem strony dla wszystkich, w jednym 
 - [ ] Sekrety funkcji `ebook` w Supabase (`RESEND_API_KEY` itd.) — `docs/24-ebook-na-maila.md`.
 - [ ] Wysłać próbny formularz z prawdziwym adresem i potwierdzić zapis na newsletter z maila.
 
-## 5. Kalkulator — przed każdą zmianą danych
+## 5. Po każdej zmianie CSS/JS strony
+- [ ] `node narzedzia/wersje-strony.mjs` — dopisuje `?v=` do plików, żeby przeglądarki nie mieszały nowego HTML ze starym CSS.
+
+## 6. Kalkulator — przed każdą zmianą danych
 - [ ] `node narzedzia/kalkulator-test.mjs` (musi pokazać „Wszystko się zgadza”).
 - [ ] `node narzedzia/kalkulator-seo.mjs` (odświeża podstrony).
 - [ ] Uczelnie z zasadami 2026/27 (GUMed, UMG): podmienić na uchwały 2027/28, gdy wyjdą, i usunąć pole `zasady`.
@@ -31,6 +34,6 @@ Wszystko, co trzeba przestawić przed otwarciem strony dla wszystkich, w jednym 
 - [ ] Nadal brak dokumentów 2027/28: UMCS, UKSW, PK, PL, UJD, Uniwersytet Kaliski, Politechnika Białostocka; UO nie publikuje progów.
 - [ ] SGH: źródłem jest tekst uchwały nr 223 przepisany przez otouczelnie.pl — podmienić na PDF z sgh.waw.pl, gdy będzie dostępny.
 
-## 6. Ostatni przegląd
+## 7. Ostatni przegląd
 - [ ] Telefon (menu przewija się, przycisk „Zaloguj się” widoczny), tablet (pasek w jednej linii), komputer.
 - [ ] Ceny w `strona/strona.js` zgodne z `js/config.js` i regulaminem.

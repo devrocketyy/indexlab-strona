@@ -20,9 +20,9 @@ if(!k||!crypto.subtle)return;
 crypto.subtle.digest('SHA-256',new TextEncoder().encode(k)).then(b=>{const h=[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('');if(h===SHA)d.classList.remove('zamk')});})();
 </script>
 <style>.wkrotce{display:none}html.zamk body>*:not(.wkrotce){display:none!important}html.zamk .wkrotce{display:grid;min-height:100svh;place-items:center;text-align:center;background:#f2f2f1;color:#0c0c0c;padding:24px}</style>
-<link rel="stylesheet" href="../styl.css">
-<link rel="stylesheet" href="kalk.css">
-<link rel="preload" href="dane.js" as="script">
+<link rel="stylesheet" href="../styl.css?v=f522e609">
+<link rel="stylesheet" href="kalk.css?v=edceade9">
+<link rel="preload" href="dane.js?v=5b9b6b47" as="script">
 </head>
 <body>
 <div class="wkrotce"><div><svg viewBox="0 0 100 100" width="56" height="56" aria-hidden="true"><path d="M50 2Q55 45 98 50Q55 55 50 98Q45 55 2 50Q45 45 50 2Z" fill="currentColor"/></svg><p style="font:800 44px/1 'Inter Tight',sans-serif;letter-spacing:-.04em;margin-top:20px">IndexLab</p><p style="color:#5d5f5c;margin-top:12px">Strona jest w przygotowaniu. Wkrótce wracamy.</p></div></div>
@@ -101,7 +101,7 @@ crypto.subtle.digest('SHA-256',new TextEncoder().encode(k)).then(b=>{const h=[..
 </div>
 <div class="legal"><span>© <span id="rok">2026</span> IndexLab</span><span>Strona nie używa plików cookies ani narzędzi śledzących.</span></div>
 </footer>
-<script src="dane.js" defer></script>
-<script src="kalk.js" defer></script>
+<script src="dane.js?v=5b9b6b47" defer></script>
+<script src="kalk.js?v=41dd9188" defer></script>
 </body>
 </html>
