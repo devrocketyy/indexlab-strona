@@ -303,7 +303,7 @@ const ruch=!matchMedia('(prefers-reduced-motion: reduce)').matches,T=8000;let i=
 sek.style.setProperty('--kt',T+'ms');
 const odnow=d=>{d.style.animation='none';void d.offsetWidth;d.style.animation=''};
 const pokaz=(n,k)=>{const x=(n+sl.length)%sl.length;if(x===i)return;k=k||(x>i?1:-1);
-  tr.style.setProperty('--wy',k);const nw=sl[x];if(i>=0){nw.style.transition='none';nw.style.transform='translateX('+(k*56)+'px) scale(.95) rotate('+(k*1.2)+'deg)';nw.style.filter='blur(6px)';void nw.offsetWidth;nw.style.transition=nw.style.transform=nw.style.filter=''}
+  tr.style.setProperty('--wy',k);const nw=sl[x];if(i>=0){nw.style.transition='none';nw.style.transform='translate3d('+(k*48)+'px,0,0) scale(.97)';void nw.offsetWidth;nw.style.transition=nw.style.transform=''}
   sl.forEach((s,m)=>{s.classList.toggle('on',m===x);s.setAttribute('aria-hidden',m!==x);s.inert=m!==x});
   i=x;dots.forEach((d,m)=>d.setAttribute('aria-selected',m===i));odnow(dots[i]);chips.forEach(c=>c.classList.toggle('on',+c.dataset.k===i))};
 const stopT=()=>{clearInterval(tm);tm=null};

@@ -481,3 +481,10 @@ footer .in{grid-template-columns:repeat(2,minmax(0,1fr))}footer .in>div:first-ch
 .olymp .kslide.on>.badge{animation-delay:.42s}.olymp .kslide.on>h3{animation-delay:.5s}.olymp .kslide.on>p{animation-delay:.58s}
 .olymp .kslide.on>ul:not(.kcech)>li:nth-child(1){animation-delay:.64s}.olymp .kslide.on>ul:not(.kcech)>li:nth-child(2){animation-delay:.7s}.olymp .kslide.on>ul:not(.kcech)>li:nth-child(3){animation-delay:.76s}.olymp .kslide.on>ul:not(.kcech)>li:nth-child(4){animation-delay:.82s}
 .olymp .kslide.on>ul.kcech>li{animation-delay:.86s}.olymp .kslide.on>.kfoot{animation-delay:.92s}
+/* Karuzela v4: tylko opacity + transform (GPU), bez rozmycia i obrotu — bez przycięć */
+.olymp .ktrack>.kslide{filter:none;will-change:transform,opacity;backface-visibility:hidden;transform:translate3d(calc(var(--wy,1)*-48px),0,0) scale(.97);transition:opacity .45s ease,transform .6s cubic-bezier(.4,0,.2,1),visibility 0s linear .6s}
+.olymp .ktrack>.kslide.on{filter:none;transform:none;transition:opacity .7s ease .25s,transform 1s cubic-bezier(.16,1,.3,1) .2s,visibility 0s}
+.olymp .kslide.on>ul.kst>li{animation:kwej2 .9s cubic-bezier(.16,1,.3,1) both}
+.olymp .kslide.on>ul.kst>li:nth-child(1){animation-delay:.55s}.olymp .kslide.on>ul.kst>li:nth-child(2){animation-delay:.6s}.olymp .kslide.on>ul.kst>li:nth-child(3){animation-delay:.65s}.olymp .kslide.on>ul.kst>li:nth-child(4){animation-delay:.7s}
+.olymp .oc.main ul.kst li.wk b{color:#8a94b0;font-size:.62em;letter-spacing:.02em;text-transform:uppercase;padding-top:.45em}
+.olymp .oc.main ul.kst li.wk b{font-size:clamp(13px,1.9vh,15px);line-height:calc(1em * 0 + clamp(24px,3.4vh,30px));padding:0;text-transform:none;letter-spacing:0;color:#7d88a8;font-weight:600}

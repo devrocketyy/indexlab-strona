@@ -20,7 +20,7 @@ if(!k||!crypto.subtle)return;
 crypto.subtle.digest('SHA-256',new TextEncoder().encode(k)).then(b=>{const h=[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('');if(h===SHA)d.classList.remove('zamk')});})();
 </script>
 <style>.wkrotce{display:none}html.zamk body>*:not(.wkrotce){display:none!important}html.zamk .wkrotce{display:grid;min-height:100svh;place-items:center;text-align:center;background:#f2f2f1;color:#0c0c0c;padding:24px}</style>
-<link rel="stylesheet" href="../styl.css?v=a0aa570c">
+<link rel="stylesheet" href="../styl.css?v=a033d3eb">
 <link rel="stylesheet" href="kalk.css?v=edceade9">
 <link rel="preload" href="dane.js?v=5b9b6b47" as="script">
 </head>
