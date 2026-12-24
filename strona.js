@@ -295,4 +295,17 @@ if (ef) ef.addEventListener('submit', async (e) => {
 
 // ---------- start ----------
 setAcc(cur); rysujWybor(); karta(); pokazPrzedmiot('bio'); cennik(); ebook();
+
+// Kursy olimpijskie: karuzela (przesuwanie palcem, strzałki, kropki, automatyczna zmiana co 6 s; stop po interakcji).
+{const tr=document.getElementById('ktrack');if(tr){const sl=[...tr.children],dots=[...document.querySelectorAll('.kdots button')],chips=[...document.querySelectorAll('.kinfo2 .kl button')];let i=0,auto=!matchMedia('(prefers-reduced-motion: reduce)').matches,tm;
+const pokaz=n=>{i=(n+sl.length)%sl.length;tr.scrollTo({left:sl[i].offsetLeft-tr.offsetLeft,behavior:'smooth'})};
+const zaznacz=()=>{const n=Math.round(tr.scrollLeft/Math.max(1,tr.clientWidth));i=Math.min(sl.length-1,Math.max(0,n));dots.forEach((d,k)=>d.setAttribute('aria-selected',k===i));chips.forEach(c=>c.classList.toggle('on',+c.dataset.k===i))};
+const stop=()=>{auto=false;clearInterval(tm)};
+tr.addEventListener('scroll',()=>{clearTimeout(tr._t);tr._t=setTimeout(zaznacz,60)},{passive:true});
+['pointerdown','touchstart','wheel'].forEach(ev=>tr.addEventListener(ev,stop,{passive:true}));
+document.querySelectorAll('.karr').forEach(b=>b.onclick=()=>{stop();pokaz(i+ +b.dataset.d)});
+dots.forEach((d,k)=>d.onclick=()=>{stop();pokaz(k)});chips.forEach(c=>c.onclick=()=>{stop();pokaz(+c.dataset.k)});
+const kar=document.getElementById('kkar');kar.addEventListener('mouseenter',()=>clearInterval(tm));kar.addEventListener('mouseleave',()=>{if(auto)start()});
+const start=()=>{clearInterval(tm);tm=setInterval(()=>{if(!document.hidden)pokaz(i+1)},6000)};
+if(auto&&'IntersectionObserver' in window)new IntersectionObserver(e=>{e[0].isIntersecting&&auto?start():clearInterval(tm)}).observe(tr);zaznacz();}}
 }

@@ -367,3 +367,53 @@ footer .in{grid-template-columns:repeat(2,minmax(0,1fr))}footer .in>div:first-ch
 #nums .bsep{display:block;width:.24em}
 #nums b.kreci .bbs{transform:translateY(calc((var(--c) + 10) * -1em))}
 .efacts b.ocena i{font-style:normal;font-weight:500;margin:0 .22em;position:relative;top:-.04em;color:#a3a5a1}
+
+/* Kursy olimpijskie — kompaktowa sekcja z karuzelą (mieści się pod paskiem na tablecie i komputerze) */
+.olymp{padding-block:clamp(28px,3.4vw,52px)}
+.olymp .head{margin-bottom:clamp(14px,1.8vw,24px);align-items:end}
+.olymp .head h2{font-size:clamp(30px,3.6vw,50px);max-width:16ch}
+.olymp .head .sub{max-width:40ch;font-size:clamp(15px,1.25vw,17px)}
+.olymp .oc{padding:clamp(18px,2vw,28px);gap:10px}
+.olymp .oc h3{font-size:clamp(22px,2.1vw,30px)}
+.olymp .oc p{font-size:15px;line-height:1.5;margin:0}
+.olymp .oc .pr{font-size:clamp(34px,3vw,42px)}
+.olymp .oc ul{grid-template-columns:repeat(auto-fit,minmax(0,1fr));gap:8px}
+.olymp .oc.main ul{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr)}
+.olymp .oc li{padding:10px 12px;font-size:13px;line-height:1.25}
+.olymp .oc li b{font-size:21px}
+.kkar{position:relative;min-width:0;display:flex;flex-direction:column;gap:10px}
+.ktrack{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;border-radius:var(--r);scrollbar-width:none;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain;flex:1}
+.ktrack::-webkit-scrollbar{display:none}
+.kslide{flex:0 0 100%;scroll-snap-align:start;min-height:100%;box-sizing:border-box}
+.kslide .kfoot{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;margin-top:auto;padding-top:4px}
+.kslide .knav{background:var(--navy);border-color:var(--navy);color:#fff}
+.badge.soon{background:#e8edf9;color:var(--navy)}
+.kster{display:flex;align-items:center;justify-content:center;gap:12px}
+.kdots{display:flex;gap:6px}
+.kdots button{width:8px;height:8px;border-radius:99px;border:0;padding:0;background:rgba(255,255,255,.35);cursor:pointer;transition:width .3s,background .3s}
+.kdots button[aria-selected=true]{width:26px;background:#fff}
+.karr{width:36px;height:36px;border-radius:50%;border:1px solid rgba(255,255,255,.3);background:transparent;color:#fff;font-size:16px;cursor:pointer;display:grid;place-items:center}
+.karr:hover{background:rgba(255,255,255,.12)}
+.kinfo2 .kgr{display:flex;flex-direction:column;gap:6px}
+.kinfo2 .kk{font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#93a3c9}
+.kinfo2 .kk.on{color:#7ee2a8}
+.kinfo2 .kl{display:flex;flex-wrap:wrap;gap:6px;margin:0;padding:0;list-style:none}
+.kinfo2 .kl button{font:600 13.5px Inter,sans-serif;color:#fff;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);border-radius:999px;padding:6px 12px;cursor:pointer;transition:background .2s}
+.kinfo2 .kl button:hover,.kinfo2 .kl button.on{background:#fff;color:var(--navy)}
+.kinfo2 .kplan{font-size:13.5px!important;color:#93a3c9!important}
+@media (max-width:760px){.olymp .oc.main ul{grid-auto-flow:row;grid-template-columns:1fr 1fr}}
+@media (prefers-reduced-motion:reduce){.ktrack{scroll-behavior:auto}}
+.kinfo2 .kl li{background:none;padding:0;border-radius:0;font-size:inherit}
+.olymp .head{display:block}
+.olymp .head h2{max-width:none;font-size:clamp(28px,3.3vw,46px)}
+.olymp .head .sub{max-width:62ch;margin-top:8px}
+.olymp .oc-grid{align-items:stretch}
+.kinfo2{gap:12px}
+.kinfo2 .kplan{margin-top:-2px}
+.olymp .khead{display:flex;justify-content:space-between;align-items:flex-end;gap:16px 24px;flex-wrap:wrap}
+.olymp .khead .kster{flex:none}
+.olymp .oc-grid{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr)}
+.kinfo2 .kl button{font-size:13px;padding:5px 11px}
+@media (min-width:761px) and (max-height:780px){.olymp{padding-block:22px 26px}.olymp .head h2{font-size:clamp(26px,3vw,38px)}.olymp .oc{padding:18px 20px;gap:8px}.olymp .oc p{font-size:14px;line-height:1.45}.olymp .oc li b{font-size:19px}.olymp .oc .pr{font-size:34px}.kinfo2{gap:9px}.olymp .btn{min-height:46px;padding-block:10px}}
+@media (min-width:761px) and (max-height:660px){.olymp .head .sub{display:none}.olymp .oc h3{font-size:22px}.olymp .oc.main li{padding:8px 10px}.olymp{padding-block:18px 20px}}
+@media (max-width:860px){.olymp .oc-grid{grid-template-columns:minmax(0,1fr)}}

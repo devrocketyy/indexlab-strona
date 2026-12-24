@@ -173,19 +173,62 @@ crypto.subtle.digest('SHA-256',new TextEncoder().encode(k)).then(b=>{const h=[..
 </div></section>
 
 <section class="band olymp" id="kursy"><div class="in">
-  <div class="head"><h2 style="color:#fff">Kursy olimpijskie za ułamek ceny zajęć na żywo</h2><p class="sub">Samodzielna nauka w osobnej aplikacji: prezentacje, fiszki, arkusze próbne z kluczem i wsparcie mailowe. To samo konto co do matury.</p></div>
+  <div class="head khead"><div><h2 style="color:#fff">Kursy olimpijskie za ułamek ceny zajęć na żywo</h2><p class="sub">Prezentacje, fiszki, arkusze próbne z kluczem i wsparcie mailowe — na tym samym koncie co matura.</p></div><div class="kster"><button type="button" class="karr" data-d="-1" aria-label="Poprzedni kurs">←</button><div class="kdots" role="tablist"><button type="button" role="tab" aria-label="Olimpiada Wiedzy o Prawach Człowieka" aria-selected="true"></button><button type="button" role="tab" aria-label="Olimpiada Znajomości Afryki"></button><button type="button" role="tab" aria-label="Olimpiada Wiedzy o Społeczeństwie"></button><button type="button" role="tab" aria-label="Olimpiada Wiedzy o Unii Europejskiej"></button><button type="button" role="tab" aria-label="Olimpiada Wiedzy o III RP"></button><button type="button" role="tab" aria-label="Olimpiada Wiedzy Ekologicznej"></button></div><button type="button" class="karr" data-d="1" aria-label="Następny kurs">→</button></div></div>
   <div class="oc-grid">
-    <article class="oc main">
-      <span class="badge">Dostępny</span>
-      <h3>Olimpiada Wiedzy o Prawach Człowieka</h3>
-      <p>Pełny kurs na wszystkie etapy. Uprawnienia rekrutacyjne m.in. na prawo i kierunki społeczne, zależnie od uczelni.</p>
-      <ul><li><b>20</b>modułów</li><li><b>2553</b>fiszki</li><li><b>1191</b>pytań ABCD</li><li><b>8</b>arkuszy próbnych</li></ul>
-      <div style="display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;margin-top:auto"><span class="pr">249 zł</span><a class="btn pri" style="background:var(--navy);border-color:var(--navy);color:#fff" href="https://kursy.indexlab.pl/#/plany">Kup kurs <span class="str">→</span></a></div>
-    </article>
-    <article class="oc">
-      <span class="badge" style="background:rgba(255,255,255,.14)">3 kursy gotowe</span>
+    <div class="kkar" id="kkar" aria-roledescription="karuzela" aria-label="Nasze kursy olimpijskie">
+      <div class="ktrack" id="ktrack">
+      <article class="oc main kslide" aria-roledescription="slajd">
+        <span class="badge">Dostępny</span>
+        <h3>Olimpiada Wiedzy o Prawach Człowieka</h3>
+        <p>Pełny kurs na wszystkie etapy. Uprawnienia rekrutacyjne m.in. na prawo i kierunki społeczne, zależnie od uczelni.</p>
+        <ul><li><b>20</b>modułów</li><li><b>2553</b>fiszki</li><li><b>1180</b>pytań ABCD</li><li><b>8</b>arkuszy próbnych</li></ul>
+        <div class="kfoot"><span class="pr">249 zł</span><a class="btn pri knav" href="https://kursy.indexlab.pl/#/plany">Kup kurs <span class="str">→</span></a></div>
+      </article>
+      <article class="oc main kslide" aria-roledescription="slajd">
+        <span class="badge">Dostępny</span>
+        <h3>Olimpiada Znajomości Afryki</h3>
+        <p>Od geografii i historii po kulturę, religie i lektury olimpijskie. Ściągi i pułapki „łatwo pomylić” do każdego modułu.</p>
+        <ul><li><b>24</b>moduły</li><li><b>2458</b>fiszek</li><li><b>1090</b>pytań testowych</li></ul>
+        <div class="kfoot"><span class="pr">249 zł</span><a class="btn pri knav" href="https://kursy.indexlab.pl/#/plany">Kup kurs <span class="str">→</span></a></div>
+      </article>
+      <article class="oc main kslide" aria-roledescription="slajd">
+        <span class="badge">Dostępny</span>
+        <h3>Olimpiada Wiedzy o Społeczeństwie</h3>
+        <p>Społeczeństwo, ustrój RP, prawo, stosunki międzynarodowe i prawa człowieka — w zakresie całej olimpiady.</p>
+        <ul><li><b>22</b>moduły</li><li><b>3339</b>fiszek</li><li><b>1517</b>pytań testowych</li><li><b>8</b>arkuszy próbnych</li></ul>
+        <div class="kfoot"><span class="pr">249 zł</span><a class="btn pri knav" href="https://kursy.indexlab.pl/#/plany">Kup kurs <span class="str">→</span></a></div>
+      </article>
+      <article class="oc main kslide" aria-roledescription="slajd">
+        <span class="badge soon">Premiera wkrótce</span>
+        <h3>Olimpiada Wiedzy o Unii Europejskiej</h3>
+        <p>Historia integracji, traktaty, instytucje, prawo UE, rynek wewnętrzny, polityki i Polska w UE.</p>
+        <ul><li><b>22</b>moduły</li><li><b>2505</b>fiszek</li><li><b>1105</b>pytań testowych</li><li><b>8</b>arkuszy próbnych</li></ul>
+        <div class="kfoot"><span class="pr">249 zł</span><a class="btn pri knav" href="https://kursy.indexlab.pl/#/plany">Zobacz kursy <span class="str">→</span></a></div>
+      </article>
+      <article class="oc main kslide" aria-roledescription="slajd">
+        <span class="badge soon">Premiera wkrótce</span>
+        <h3>Olimpiada Wiedzy o III RP</h3>
+        <p>Ustrój i instytucje III RP, społeczeństwo obywatelskie, prawo, polityki publiczne, Polska w UE, NATO i ONZ.</p>
+        <ul><li><b>25</b>modułów</li><li><b>2613</b>fiszek</li><li><b>+</b>„Kto jest kim”</li></ul>
+        <div class="kfoot"><span class="pr">249 zł</span><a class="btn pri knav" href="https://kursy.indexlab.pl/#/plany">Zobacz kursy <span class="str">→</span></a></div>
+      </article>
+      <article class="oc main kslide" aria-roledescription="slajd">
+        <span class="badge soon">Premiera wkrótce</span>
+        <h3>Olimpiada Wiedzy Ekologicznej</h3>
+        <p>Ekologia ogólna, różnorodność biologiczna, ochrona przyrody i środowiska, prawo i polityka ekologiczna. Arkusze na wszystkie stopnie.</p>
+        
+        <div class="kfoot"><span class="pr">249 zł</span><a class="btn pri knav" href="https://kursy.indexlab.pl/#/plany">Zobacz kursy <span class="str">→</span></a></div>
+      </article>
+      </div>
+      
+    </div>
+    <article class="oc kinfo2">
+      <span class="badge" style="background:rgba(255,255,255,.14)">6 kursów gotowych</span>
       <h3 style="color:#fff">Aplikacja olimpijska</h3>
-      <p>Gotowe kursy: Olimpiada Wiedzy o Prawach Człowieka, Olimpiada Znajomości Afryki i Olimpiada Wiedzy o Społeczeństwie — każdy 249 zł w przedsprzedaży. Wkrótce: Wiedzy Ekologicznej, Wiedzy o Państwie i Prawie, Przedsiębiorczości, Logistyczna i Wiedzy Technicznej.</p>
+      <p>Jedno konto na wszystkie kursy. Każdy 249 zł w przedsprzedaży, dostęp do końca sezonu.</p>
+      <div class="kgr"><span class="kk on">Dostępne teraz</span><ul class="kl"><li><button type="button" data-k="0">Wiedzy o Prawach Człowieka</button></li><li><button type="button" data-k="1">Znajomości Afryki</button></li><li><button type="button" data-k="2">Wiedzy o Społeczeństwie</button></li></ul></div>
+      <div class="kgr"><span class="kk">Premiera wkrótce</span><ul class="kl"><li><button type="button" data-k="3">Wiedzy o Unii Europejskiej</button></li><li><button type="button" data-k="4">Wiedzy o III RP</button></li><li><button type="button" data-k="5">Wiedzy Ekologicznej</button></li></ul></div>
+      <p class="kplan">W przygotowaniu: Wiedzy o Państwie i Prawie.</p>
       <a class="btn" style="background:#fff;color:var(--navy);border-color:#fff;margin-top:auto" href="https://kursy.indexlab.pl/#/plany">Zobacz wszystkie kursy i kup →</a>
     </article>
   </div>
