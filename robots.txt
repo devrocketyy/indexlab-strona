@@ -1,4 +1,6 @@
 User-agent: *
 Disallow: /
+Allow: /kalkulator/
+Allow: /sitemap.xml
 
 Sitemap: https://indexlab.pl/sitemap.xml
