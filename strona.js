@@ -12,19 +12,19 @@ const APP = 'https://app.indexlab.pl/';
 const GW = '<svg class="gwiazda" viewBox="0 0 100 100" aria-hidden="true"><path d="M50 2Q55 45 98 50Q55 55 50 98Q45 55 2 50Q45 45 50 2Z" fill="currentColor"/></svg>';
 
 const S = {
-  bio: { n: 'Biologia', c: '--bio', f: 4375, a: 1435, z: 804, k: 16,
+  bio: { n: 'Biologia', c: '--bio', f: 3403, a: 1435, z: 804, k: 16,
     cards: [['Czym jest kodon?', 'Trójka nukleotydów w mRNA, która koduje jeden aminokwas albo sygnał końca translacji.'], ['Gdzie zachodzi cykl Krebsa?', 'W macierzy mitochondrium.'], ['Co to jest allel recesywny?', 'Allel, który ujawnia się w fenotypie tylko u homozygoty recesywnej.']],
     dz: ['Biochemia', 'Komórka', 'Metabolizm', 'Podziały komórkowe i genom', 'Genetyka molekularna', 'Genetyka klasyczna i zmienność', 'Biotechnologia', 'Mikroorganizmy', 'Rośliny', 'Zwierzęta i systematyka', 'Fizjologia człowieka i zwierząt', 'Ewolucja, ekologia i ochrona przyrody'] },
-  che: { n: 'Chemia', c: '--che', f: 4177, a: 1409, z: 1159, k: 19,
+  che: { n: 'Chemia', c: '--che', f: 2576, a: 1409, z: 1159, k: 19,
     cards: [['Na czym polega reguła Markownikowa?', 'Przy addycji HX do alkenu wodór przyłącza się do atomu węgla, który ma więcej atomów wodoru.'], ['Jak działa katalizator?', 'Obniża energię aktywacji i przyspiesza reakcję, a sam się w niej nie zużywa.'], ['Jakie pH ma roztwór o [H⁺] = 10⁻³ mol/dm³?', 'pH = 3.']],
     dz: ['Budowa atomu i układ okresowy', 'Wiązania i oddziaływania', 'Mol i stechiometria', 'Energetyka, kinetyka i równowaga', 'Roztwory', 'Reakcje w roztworach wodnych', 'Związki nieorganiczne', 'Redoks i elektrochemia', 'Węglowodory', 'Tlenowe pochodne węglowodorów', 'Związki azotu, białka i cukry', 'Chemia wokół nas'] },
-  his: { n: 'Historia', c: '--his', f: 4154, a: 1304, z: 984, k: 17,
+  his: { n: 'Historia', c: '--his', f: 3665, a: 1304, z: 984, k: 17,
     cards: [['W którym roku zawarto unię lubelską?', 'W 1569 r. Korona i Litwa utworzyły Rzeczpospolitą Obojga Narodów.'], ['Czym były artykuły henrykowskie?', 'Zasadami ustroju, które od 1573 r. zaprzysięgał każdy król elekcyjny.'], ['Kiedy wybuchło powstanie styczniowe?', '22 stycznia 1863 r.']],
     dz: ['Starożytność', 'Średniowiecze', 'Nowożytność (XVI–XVII w.)', 'Wiek XVIII i epoka napoleońska', 'Wiek XIX', 'I wojna światowa i dwudziestolecie', 'II wojna światowa', 'Świat po 1945 r.', 'Polska po 1945 r.'] },
-  wos: { n: 'WOS', c: '--wos', f: 5937, a: 1496, z: 1092, k: 17,
+  wos: { n: 'WOS', c: '--wos', f: 4946, a: 1496, z: 1092, k: 17,
     cards: [['Jak Sejm może odrzucić weto prezydenta?', 'Większością 3/5 głosów w obecności co najmniej połowy ustawowej liczby posłów.'], ['Ilu sędziów liczy Trybunał Konstytucyjny?', '15, wybieranych przez Sejm na 9 lat.'], ['Kim jest ombudsman?', 'Rzecznikiem praw obywatelskich, który stoi na straży wolności i praw człowieka.']],
     dz: ['Człowiek i społeczeństwo', 'Społeczeństwo obywatelskie', 'Państwo i ideologie', 'Ustrój RP', 'Systemy polityczne państw', 'Prawo w RP', 'Prawa człowieka i ich ochrona', 'Stosunki międzynarodowe', 'Integracja europejska'] },
-  geo: { n: 'Geografia', c: '--geo', f: 5095, a: 1558, z: 989, k: 18,
+  geo: { n: 'Geografia', c: '--geo', f: 3403, a: 1558, z: 989, k: 18,
     cards: [['Czym jest monsun?', 'Wiatrem sezonowym: latem wieje z oceanu na ląd, zimą z lądu na ocean.'], ['Co oznacza skala 1:50 000?', '1 cm na mapie to 500 m w terenie.'], ['Co to jest inwersja temperatury?', 'Wzrost temperatury powietrza wraz z wysokością, odwrotnie niż zwykle.']],
     dz: ['Mapa i metody badań', 'Ziemia we Wszechświecie', 'Atmosfera i klimat', 'Hydrosfera', 'Litosfera i rzeźba', 'Pedosfera i biosfera', 'Środowisko Polski', 'Ludność i urbanizacja', 'Rolnictwo', 'Przemysł, energia i usługi', 'Świat współczesny', 'Gospodarka Polski', 'Człowiek a środowisko'] },
 };
