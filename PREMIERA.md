@@ -15,7 +15,7 @@ Wszystko, co trzeba przestawić przed otwarciem strony dla wszystkich, w jednym 
 
 ## 3. Aplikacja (osobne wdrożenie)
 - [ ] Polityka prywatności (`prawne/prywatnosc.html`, rozdział 9 o stronie, e-bookach i newsletterze) trafia na `app.indexlab.pl` dopiero z wdrożeniem aplikacji.
-- [ ] Polityka obiecuje przechowywanie danych o wysyłce e-booka do 12 miesięcy — dodaj automatyczne usuwanie starszych wpisów z `ebook_zapisy` albo zmień okres w polityce.
+- [ ] Polityka obiecuje przechowywanie danych o wysyłce e-booka do 12 miesięcy — uruchom `supabase/migrations/026_ebook_retencja.sql` w SQL Editor (funkcja + codzienny pg_cron; podgląd: `select * from public.ebook_retencja(true);`).
 
 ## 4. E-book i newsletter
 - [ ] Sekrety funkcji `ebook` w Supabase (`RESEND_API_KEY` itd.) — `docs/24-ebook-na-maila.md`.
